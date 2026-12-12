@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Everyday English//Asha//EN
+BEGIN:VEVENT
+UID:asha-daily-8am@everyday-english
+DTSTAMP:20261212T000000Z
+DTSTART:20261213T080000
+DURATION:PT15M
+RRULE:FREQ=DAILY
+SUMMARY:English practice with Asha
+DESCRIPTION:https://adityasingh027g-hub.github.io/asha-english/
+URL:https://adityasingh027g-hub.github.io/asha-english/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Time to talk with Asha
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+END:VCALENDAR

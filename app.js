@@ -1,4 +1,4 @@
-/* Everyday English — UI. Never stores answers or recordings (no localStorage or cookies). Only the app's own files are cached for offline use. */
+/* Everyday English — UI. Never stores answers or recordings. It keeps only which lessons are finished, plus the app's own files for offline use. */
 (function () {
   'use strict';
   var C = window.EE_CONTENT, E = window.EE_ENGINE, CLIPS = window.EE_AUDIO || {};
@@ -78,26 +78,61 @@
 
   // ---------- speech recognition (browser feature; may send audio to the browser maker's servers) ----------
   var Speech = (function () {
-    var rec = null;
+    var rec = null, active = null;
     function ctor() { return window.SpeechRecognition || window.webkitSpeechRecognition || null; }
-    function listen(lang) {
+    var QUIET_AFTER_WORDS = 4000, QUIET_BEFORE_WORDS = 10000;   // she speaks slowly and pauses to think
+    // Listens until she taps stop or stays quiet. Browsers end a session at the first pause, so we start again.
+    function listen(lang, onLive) {
       return new Promise(function (resolve) {
         var SR = ctor(); if (!SR) { resolve({ ok: false, error: 'unsupported' }); return; }
-        var r, got = null, done = false;
-        function finish(x) { if (!done) { done = true; rec = null; resolve(x); } }
-        try { r = new SR(); } catch (e) { finish({ ok: false, error: 'unsupported' }); return; }
-        r.lang = lang; r.interimResults = false; r.maxAlternatives = 1; r.continuous = false;
-        r.onresult = function (ev) {
-          var res = ev.results[ev.results.length - 1], alt = res && res[0];
-          if (alt) got = { text: String(alt.transcript || '').trim(), confidence: alt.confidence };
-        };
-        r.onerror = function (ev) { finish({ ok: false, error: (ev && ev.error) || 'error' }); };
-        r.onend = function () { finish(got ? { ok: true, text: got.text, confidence: got.confidence } : { ok: false, error: 'no-speech' }); };
-        rec = r;
-        try { r.start(); } catch (e) { finish({ ok: false, error: 'error' }); }
+        var parts = [], live = '', stopped = false, done = false, timer = null, error = null;
+        function all() { return parts.map(function (x) { return x[0]; }).concat(live ? [live] : []).join(' ').trim(); }
+        function finish() {
+          if (done) return; done = true; clearTimeout(timer); var r = rec; rec = null; active = null;
+          if (r) { try { r.abort(); } catch (e) { /* already closed */ } }
+          var text = all();
+          if (!text) { resolve({ ok: false, error: error || 'no-speech' }); return; }
+          // other possible hearings: the same sentence with one part swapped for the recogniser's next guesses
+          var others = [];
+          parts.forEach(function (alts, i) {
+            alts.slice(1).forEach(function (alt) { others.push(parts.map(function (x, j) { return j === i ? alt : x[0]; }).join(' ').trim()); });
+          });
+          resolve({ ok: true, text: text, others: others });
+        }
+        function wait() { clearTimeout(timer); timer = setTimeout(function () { stopped = true; finish(); }, all() ? QUIET_AFTER_WORDS : QUIET_BEFORE_WORDS); }
+        function session() {
+          var r;
+          try { r = new SR(); } catch (e) { error = 'unsupported'; finish(); return; }
+          r.lang = lang; r.interimResults = true; r.maxAlternatives = 5; r.continuous = false;
+          var interim = '';
+          r.onresult = function (ev) {
+            interim = '';
+            for (var i = ev.resultIndex || 0; i < ev.results.length; i++) {
+              var res = ev.results[i];
+              if (res.isFinal === false) { interim += res[0].transcript; continue; }
+              var alts = [];
+              for (var j = 0; j < (res.length || 1); j++) if (res[j]) alts.push(String(res[j].transcript || '').trim());
+              if (alts[0]) parts.push(alts);
+            }
+            live = interim.trim(); if (onLive) onLive(all()); wait();
+          };
+          r.onerror = function (ev) {
+            var code = (ev && ev.error) || 'error';
+            if (code !== 'no-speech' && code !== 'aborted') { error = code; stopped = true; }
+          };
+          r.onend = function () {
+            if (done) return;
+            if (live) { parts.push([live]); live = ''; }
+            if (stopped) finish(); else setTimeout(function () { if (!done) session(); }, 150);
+          };
+          rec = r;
+          try { r.start(); } catch (e) { error = 'error'; finish(); }
+        }
+        active = function () { stopped = true; try { rec.stop(); } catch (e) { /* closed */ } setTimeout(finish, 1200); };
+        wait(); session();
       });
     }
-    function stop() { if (rec) { try { rec.stop(); } catch (e) { /* already stopped */ } } }
+    function stop() { if (active) active(); }
     return { listen: listen, stop: stop };
   })();
 
@@ -113,7 +148,6 @@
   function classify(r) {
     if (r.ok) {
       if (!r.text) return 'unclear';
-      if (r.confidence > 0 && r.confidence < 0.35) return 'unclear';
       return 'text';
     }
     switch (r.error) {
@@ -129,7 +163,7 @@
   function plain(el, text) { el.textContent = text; el.className = 'status'; }
 
   // ---------- state ----------
-  var S = { topic: null, node: null, carry: null, lang: 'en-IN', result: null, listening: false, firstFix: null, lastTarget: null, recent: [], hear: [] };
+  var S = { topic: null, node: null, carry: null, lang: 'en-IN', result: null, listening: false, firstFix: null, lastTarget: null, done: [], hear: [] };
   var screens = ['home', 'talk', 'end'];
   function show(name) {
     screens.forEach(function (n) { $('screen-' + n).hidden = n !== name; });
@@ -146,7 +180,9 @@
 
   // ---------- home ----------
   function buildTopics() {
-    var box = $('topics');
+    var box = $('topics'), done = doneList();
+    box.textContent = '';
+    $('lesson-count').textContent = done.length + ' of ' + C.TOPICS.length + ' lessons done · ' + done.length + '/' + C.TOPICS.length + ' पाठ पूरे';
     C.TOPICS.forEach(function (t) {
       var b = document.createElement('button'); b.className = 'topic'; b.type = 'button';
       var ico = document.createElement('span'); ico.className = 'topic-ico'; ico.setAttribute('aria-hidden', 'true'); ico.textContent = t.icon;
@@ -154,23 +190,34 @@
       var b1 = document.createElement('b'); b1.textContent = t.titleEn;
       var s1 = document.createElement('span'); s1.textContent = t.titleHi;
       tx.appendChild(b1); tx.appendChild(s1);
-      var go = document.createElement('span'); go.className = 'topic-go'; go.setAttribute('aria-hidden', 'true'); go.textContent = '›';
+      var go = document.createElement('span'); go.className = 'topic-go'; go.setAttribute('aria-hidden', 'true'); go.textContent = done.indexOf(t.id) >= 0 ? '✓' : '›';
       b.appendChild(ico); b.appendChild(tx); b.appendChild(go);
       b.addEventListener('click', function () { startTopic(t.id, false); });
       box.appendChild(b);
     });
   }
-  function randomTopic() {
-    var pool = C.TOPICS.filter(function (t) { return S.recent.indexOf(t.id) < 0; });
-    if (!pool.length) pool = C.TOPICS;
-    return pool[Math.floor(Math.random() * pool.length)].id;
+  var DONE_KEY = 'ee_done';
+  function doneList() {
+    try { return JSON.parse(localStorage.getItem(DONE_KEY) || '[]'); } catch (e) { return S.done; }
+  }
+  function markDone(id) {
+    var d = doneList(); if (d.indexOf(id) < 0) d.push(id);
+    if (C.TOPICS.every(function (t) { return d.indexOf(t.id) >= 0; })) d = [];   // every lesson done: start the round again
+    S.done = d;
+    try { localStorage.setItem(DONE_KEY, JSON.stringify(d)); } catch (e) { /* private mode: remember for this visit only */ }
+    buildTopics();
+  }
+  // The first lesson she has not finished.
+  function nextTopic(skip) {
+    var d = doneList();
+    var left = C.TOPICS.filter(function (t) { return d.indexOf(t.id) < 0 && t.id !== skip; });
+    return (left[0] || C.TOPICS[0]).id;
   }
 
   // ---------- conversation ----------
   function startTopic(id, bridge) {
     var t = C.topic(id);
     S.topic = t; S.carry = null; S.firstFix = null; S.lastTarget = null;
-    S.recent.push(id); if (S.recent.length > 3) S.recent.shift();
     show('talk');
     ask(C.NODES[t.start], [bridge ? 'ui_bridge' : null, 't_' + t.id]);
   }
@@ -217,10 +264,17 @@
     S.listening = true; btn.classList.add('listening'); btn.setAttribute('aria-pressed', 'true');
     labelEl.textContent = 'Listening… tap to stop · सुन रही हूँ';
     plain(statusEl, 'Speak now · अब बोलिए');
-    var r = await Speech.listen(lang);
+    var r = await Speech.listen(lang, function (words) { plain(statusEl, '“' + words + '”'); });
     S.listening = false; btn.classList.remove('listening'); btn.setAttribute('aria-pressed', 'false'); labelEl.textContent = idleLabel;
     var k = classify(r);
-    if (k === 'text') { plain(statusEl, ''); textEl.value = r.text; onText(r.text); }
+    if (k === 'text') {
+      // if her words make no sense to Asha, try the recogniser's other guesses before giving up
+      var text = r.text;
+      if (S.node && E.analyze(S.node, text).status === 'unsure') {
+        text = (r.others || []).filter(function (o) { return E.analyze(S.node, o).status !== 'unsure'; })[0] || text;
+      }
+      plain(statusEl, ''); textEl.value = text; onText(text);
+    }
     else { say(statusEl, k); if (k === 'unclear') Player.sequence(['ui_again'], $('audio-note')); }
   }
 
@@ -237,22 +291,24 @@
   function showFeedback(res) {
     S.result = res; S.attempted = false;
     var t = res.target; S.lastTarget = t;
-    bubble(res.tutorEn, res.tutorHi, res.noteEn, [LEAD[res.status], t.clip]);
+    var lead = t.clip ? LEAD[res.status] : 'ui_read';
+    bubble(res.tutorEn, res.tutorHi, res.noteEn, [lead, t.clip]);
     $('heard').textContent = 'You said · आपने कहा: “' + res.heard + '”';
     $('target-label').textContent = LABEL[res.status]; $('target-label').classList.toggle('example', res.status === 'unsure');
     $('target-en').textContent = t.text; $('target-hi').textContent = t.hi;
     $('repeat-text').value = ''; plain($('say-status'), ''); $('say-type-box').hidden = true; $('btn-say-type').hidden = false;
     $('audio-note').textContent = '';
-    var needsRepeat = res.status !== 'correct';
+    var needsRepeat = res.status !== 'correct' && res.status !== 'unsure';   // not understood: she can simply go on
     $('repeat-area').hidden = !needsRepeat;
     $('btn-retry').hidden = res.status !== 'unsure';
+    $('btn-hear-target').hidden = !t.clip;
     $('btn-skip').hidden = !needsRepeat;
     $('btn-next').hidden = needsRepeat;               // a correct answer has nothing to repeat
-    if (needsRepeat && res.status !== 'unsure' && !S.firstFix) S.firstFix = t;
+    if (needsRepeat && !S.firstFix) S.firstFix = t;
     stage('fb');
     window.scrollTo(0, 0);
-    var seq = [LEAD[res.status]];
-    if (needsRepeat) seq.push(t.clip, 'ui_now_you');
+    var seq = [lead];
+    if (needsRepeat && t.clip) seq.push(t.clip, 'ui_now_you');
     Player.sequence(seq, $('audio-note'));
   }
 
@@ -260,11 +316,12 @@
     text = (text || '').trim();
     if (!text) { plain($('say-status'), 'Please say it or type it first. · पहले बोलिए या लिखिए।'); return; }
     Speech.stop();
-    var out = E.checkRepeat(S.node, text), tgt = S.result.target;
+    var tgt = S.result.target;
+    var out = tgt.clip ? E.checkRepeat(S.node, text) : (E.normEn(text) === E.normEn(tgt.text) ? { ok: true } : E.checkRepeat(S.node, text));
     S.attempted = true;
     if (out.ok) { plain($('say-status'), 'Very good! · बहुत अच्छा!'); Player.sequence(['ui_great'], $('audio-note')); }
-    else if (out.reason === 'hindi') { plain($('say-status'), 'Please try it in English, as you heard. · अंग्रेज़ी में बोलने की कोशिश कीजिए।'); Player.sequence(['ui_once_more', tgt.clip], $('audio-note')); }
-    else { plain($('say-status'), 'Almost! Listen once more, then try again — or continue. · लगभग! एक बार और सुनिए।'); Player.sequence(['ui_once_more', tgt.clip], $('audio-note')); }
+    else if (out.reason === 'hindi') { plain($('say-status'), 'Please try it in English, as you heard. · अंग्रेज़ी में बोलने की कोशिश कीजिए।'); Player.sequence(tgt.clip ? ['ui_once_more', tgt.clip] : ['ui_once_more'], $('audio-note')); }
+    else { plain($('say-status'), 'Almost! Listen once more, then try again — or continue. · लगभग! एक बार और सुनिए।'); Player.sequence(tgt.clip ? ['ui_once_more', tgt.clip] : ['ui_once_more'], $('audio-note')); }
     $('btn-next').hidden = false; $('btn-skip').hidden = true;   // never block her: she can go on after one try
   }
 
@@ -273,7 +330,7 @@
     Player.stop();
     var id = E.nextNodeId(S.node, S.result);
     if (S.result.slot) S.carry = S.result.slot;
-    if (id === 'END') { endTopic(); return; }
+    if (id === 'END') { markDone(S.topic.id); endTopic(); return; }
     // Asha answers the exact word she heard ("Oh, apples! Nice."); otherwise a general friendly reply.
     var rx = S.result.slot && !S.node.noRx ? C.reactionFor(S.result.slot) : null;
     var lead = rx ? rx.clip : C.REACTIONS[Math.floor(Math.random() * C.REACTIONS.length)];
@@ -283,14 +340,15 @@
   function endTopic() {
     var t = S.firstFix || S.lastTarget;
     S.takeaway = t;
+    $('btn-replay').hidden = !t.clip;
     $('take-en').textContent = t.text; $('take-hi').textContent = t.hi;
     show('end');
     $('audio-note-end').textContent = '';
-    Player.sequence(['ui_takeaway', t.clip], $('audio-note-end'));
+    Player.sequence(t.clip ? ['ui_takeaway', t.clip] : ['ui_takeaway'], $('audio-note-end'));
   }
 
   // ---------- wiring ----------
-  $('btn-talk').addEventListener('click', function () { startTopic(randomTopic(), false); });
+  $('btn-talk').addEventListener('click', function () { startTopic(nextTopic(), false); });
   $('btn-hello').addEventListener('click', function () { Player.sequence(['ui_hello'], $('audio-note-home')); });
   $('btn-hear').addEventListener('click', function () { Player.sequence(S.hear.filter(Boolean), $('audio-note')); });
   $('btn-mic').addEventListener('click', function () {
@@ -317,7 +375,7 @@
     if (S.firstFix || S.lastTarget) endTopic(); else show('home');
   });
   $('btn-replay').addEventListener('click', function () { Player.sequence([S.takeaway.clip], $('audio-note-end')); });
-  $('btn-more').addEventListener('click', function () { startTopic(randomTopic(), true); });
+  $('btn-more').addEventListener('click', function () { startTopic(nextTopic(S.topic && S.topic.id), true); });
   $('btn-done').addEventListener('click', function () { show('home'); Player.sequence(['ui_bye'], $('audio-note-home')); });
   each(document.querySelectorAll('button.seg'), function (b) {
     b.addEventListener('click', function () {
@@ -338,6 +396,15 @@
     });
     sw.register('sw.js').then(function () { return sw.ready; }).then(function (reg) { reg.active.postMessage('warm'); }).catch(function () { /* app still works online */ });
   }
+
+  // ---------- daily reminder: a repeating calendar event (a web page cannot ring by itself) ----------
+  (function () {
+    var d = new Date(); d.setDate(d.getDate() + 1);
+    var day = d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2);
+    var link = location.href.split(/[?#]/)[0].replace(/index\.html$/, '');
+    $('btn-gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('English practice with Asha') +
+      '&dates=' + day + 'T080000/' + day + 'T081500&recur=' + encodeURIComponent('RRULE:FREQ=DAILY') + '&details=' + encodeURIComponent(link);
+  })();
 
   buildTopics();
   window.__ee = { state: S };                       // read-only peek for tests

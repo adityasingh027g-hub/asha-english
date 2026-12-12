@@ -136,3 +136,8 @@ mark { background: #F6D88A; color: var(--ink); border-radius: 8px; padding: 0 6p
 
 .offline-note { font-size: 17px; font-weight: 600; color: var(--brand); text-align: center; margin: 16px 0 0; }
 .offline-note:empty { display: none; }
+
+.lesson-count { font-size: 17px; font-weight: 600; color: var(--brand); margin: 0 0 8px; }
+.reminder { margin-top: 24px; text-align: center; }
+.reminder-title { font-weight: 700; }
+.reminder a.ghost { display: flex; align-items: center; justify-content: center; text-decoration: none; margin-top: 12px; box-sizing: border-box; width: 100%; }

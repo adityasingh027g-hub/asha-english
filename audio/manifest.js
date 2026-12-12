@@ -60,6 +60,66 @@ window.EE_AUDIO = {
     "voice": "Tara (macOS system voice, en_IN)",
     "seconds": 1.67
   },
+  "t_guests": {
+    "file": "audio/t_guests.mp3",
+    "text": "Let’s talk about your guests.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.67
+  },
+  "t_kitchen": {
+    "file": "audio/t_kitchen.mp3",
+    "text": "Let’s talk about your kitchen.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.7
+  },
+  "t_clothes": {
+    "file": "audio/t_clothes.mp3",
+    "text": "Let’s talk about clothes.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.57
+  },
+  "t_garden": {
+    "file": "audio/t_garden.mp3",
+    "text": "Let’s talk about your plants.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.72
+  },
+  "t_errands": {
+    "file": "audio/t_errands.mp3",
+    "text": "Let’s talk about going out.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.65
+  },
+  "t_night": {
+    "file": "audio/t_night.mp3",
+    "text": "Let’s talk about bedtime.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.7
+  },
+  "t_childhood": {
+    "file": "audio/t_childhood.mp3",
+    "text": "Let’s talk about your childhood.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.88
+  },
+  "t_hobby": {
+    "file": "audio/t_hobby.mp3",
+    "text": "Let’s talk about your free time.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.93
+  },
+  "t_neighbour": {
+    "file": "audio/t_neighbour.mp3",
+    "text": "Let’s talk about your neighbours.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.75
+  },
+  "t_english": {
+    "file": "audio/t_english.mp3",
+    "text": "Let’s talk about learning English.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.88
+  },
   "ui_hello": {
     "file": "audio/ui_hello.mp3",
     "text": "Namaste! I am Asha. Tap the big button, and we will talk. Take your time.",
@@ -125,6 +185,12 @@ window.EE_AUDIO = {
     "text": "Let’s talk about something else.",
     "voice": "Tara (macOS system voice, en_IN)",
     "seconds": 1.91
+  },
+  "ui_read": {
+    "file": "audio/ui_read.mp3",
+    "text": "Good try. Read this sentence, and then say it.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 3.37
   },
   "ui_bye": {
     "file": "audio/ui_bye.mp3",
@@ -2228,9 +2294,9 @@ window.EE_AUDIO = {
   },
   "a_wk2": {
     "file": "audio/a_wk2.mp3",
-    "text": "Did you pray there?",
+    "text": "Did you offer flowers there?",
     "voice": "Tara (macOS system voice, en_IN)",
-    "seconds": 0.94
+    "seconds": 1.46
   },
   "m_wk2__yes": {
     "file": "audio/m_wk2__yes.mp3",
@@ -3756,6 +3822,2148 @@ window.EE_AUDIO = {
     "voice": "Tara (macOS system voice, en_IN)",
     "seconds": 1.33
   },
+  "a_gu1": {
+    "file": "audio/a_gu1.mp3",
+    "text": "Who visited you this week?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.36
+  },
+  "m_gu1__mil": {
+    "file": "audio/m_gu1__mil.mp3",
+    "text": "My mother-in-law visited me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.72
+  },
+  "m_gu1__fil": {
+    "file": "audio/m_gu1__fil.mp3",
+    "text": "My father-in-law visited me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.8
+  },
+  "m_gu1__dil": {
+    "file": "audio/m_gu1__dil.mp3",
+    "text": "My daughter-in-law visited me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.75
+  },
+  "m_gu1__husband": {
+    "file": "audio/m_gu1__husband.mp3",
+    "text": "My husband visited me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.65
+  },
+  "m_gu1__son": {
+    "file": "audio/m_gu1__son.mp3",
+    "text": "My son visited me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.44
+  },
+  "m_gu1__daughter": {
+    "file": "audio/m_gu1__daughter.mp3",
+    "text": "My daughter visited me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.46
+  },
+  "m_gu1__grandson": {
+    "file": "audio/m_gu1__grandson.mp3",
+    "text": "My grandson visited me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.72
+  },
+  "m_gu1__granddaughter": {
+    "file": "audio/m_gu1__granddaughter.mp3",
+    "text": "My granddaughter visited me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.65
+  },
+  "m_gu1__mother": {
+    "file": "audio/m_gu1__mother.mp3",
+    "text": "My mother visited me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.46
+  },
+  "m_gu1__father": {
+    "file": "audio/m_gu1__father.mp3",
+    "text": "My father visited me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.52
+  },
+  "m_gu1__sister": {
+    "file": "audio/m_gu1__sister.mp3",
+    "text": "My sister visited me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.54
+  },
+  "m_gu1__brother": {
+    "file": "audio/m_gu1__brother.mp3",
+    "text": "My brother visited me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.57
+  },
+  "m_gu1__friend": {
+    "file": "audio/m_gu1__friend.mp3",
+    "text": "My friend visited me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.49
+  },
+  "m_gu1__neighbour": {
+    "file": "audio/m_gu1__neighbour.mp3",
+    "text": "My neighbour visited me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.54
+  },
+  "a_gu2": {
+    "file": "audio/a_gu2.mp3",
+    "text": "What did you serve to your guests?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.59
+  },
+  "m_gu2__lemonwater": {
+    "file": "audio/m_gu2__lemonwater.mp3",
+    "text": "I served lemon water.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.52
+  },
+  "m_gu2__tea": {
+    "file": "audio/m_gu2__tea.mp3",
+    "text": "I served tea.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.04
+  },
+  "m_gu2__coffee": {
+    "file": "audio/m_gu2__coffee.mp3",
+    "text": "I served coffee.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.2
+  },
+  "m_gu2__milk": {
+    "file": "audio/m_gu2__milk.mp3",
+    "text": "I served milk.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.12
+  },
+  "m_gu2__water": {
+    "file": "audio/m_gu2__water.mp3",
+    "text": "I served water.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.15
+  },
+  "a_gu3": {
+    "file": "audio/a_gu3.mp3",
+    "text": "Did they stay for dinner?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.33
+  },
+  "m_gu3__yes": {
+    "file": "audio/m_gu3__yes.mp3",
+    "text": "Yes, I did.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.07
+  },
+  "m_gu3__no": {
+    "file": "audio/m_gu3__no.mp3",
+    "text": "No, I did not.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.46
+  },
+  "a_gu4": {
+    "file": "audio/a_gu4.mp3",
+    "text": "What will you cook when guests come again?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.27
+  },
+  "m_gu4__rice": {
+    "file": "audio/m_gu4__rice.mp3",
+    "text": "I will cook rice for them.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.67
+  },
+  "m_gu4__dal": {
+    "file": "audio/m_gu4__dal.mp3",
+    "text": "I will cook dal for them.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.67
+  },
+  "m_gu4__roti": {
+    "file": "audio/m_gu4__roti.mp3",
+    "text": "I will cook roti for them.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.7
+  },
+  "m_gu4__sabzi": {
+    "file": "audio/m_gu4__sabzi.mp3",
+    "text": "I will cook sabzi for them.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.8
+  },
+  "m_gu4__khichdi": {
+    "file": "audio/m_gu4__khichdi.mp3",
+    "text": "I will cook khichdi for them.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.85
+  },
+  "m_gu4__rajma": {
+    "file": "audio/m_gu4__rajma.mp3",
+    "text": "I will cook rajma for them.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.83
+  },
+  "m_gu4__paratha": {
+    "file": "audio/m_gu4__paratha.mp3",
+    "text": "I will cook paratha for them.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.7
+  },
+  "m_gu4__poha": {
+    "file": "audio/m_gu4__poha.mp3",
+    "text": "I will cook poha for them.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.75
+  },
+  "m_gu4__kheer": {
+    "file": "audio/m_gu4__kheer.mp3",
+    "text": "I will cook kheer for them.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.67
+  },
+  "m_gu4__pulao": {
+    "file": "audio/m_gu4__pulao.mp3",
+    "text": "I will cook pulao for them.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.75
+  },
+  "m_gu4__idli": {
+    "file": "audio/m_gu4__idli.mp3",
+    "text": "I will cook idli for them.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.65
+  },
+  "m_gu4__dosa": {
+    "file": "audio/m_gu4__dosa.mp3",
+    "text": "I will cook dosa for them.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.72
+  },
+  "m_gu4__pakora": {
+    "file": "audio/m_gu4__pakora.mp3",
+    "text": "I will cook pakoras for them.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.8
+  },
+  "a_ki1": {
+    "file": "audio/a_ki1.mp3",
+    "text": "Which food do you like the most?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.72
+  },
+  "m_ki1__rice": {
+    "file": "audio/m_ki1__rice.mp3",
+    "text": "I like rice the most.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.52
+  },
+  "m_ki1__dal": {
+    "file": "audio/m_ki1__dal.mp3",
+    "text": "I like dal the most.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.44
+  },
+  "m_ki1__roti": {
+    "file": "audio/m_ki1__roti.mp3",
+    "text": "I like roti the most.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.52
+  },
+  "m_ki1__sabzi": {
+    "file": "audio/m_ki1__sabzi.mp3",
+    "text": "I like sabzi the most.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.65
+  },
+  "m_ki1__khichdi": {
+    "file": "audio/m_ki1__khichdi.mp3",
+    "text": "I like khichdi the most.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.41
+  },
+  "m_ki1__rajma": {
+    "file": "audio/m_ki1__rajma.mp3",
+    "text": "I like rajma the most.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.59
+  },
+  "m_ki1__paratha": {
+    "file": "audio/m_ki1__paratha.mp3",
+    "text": "I like paratha the most.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.57
+  },
+  "m_ki1__poha": {
+    "file": "audio/m_ki1__poha.mp3",
+    "text": "I like poha the most.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.57
+  },
+  "m_ki1__kheer": {
+    "file": "audio/m_ki1__kheer.mp3",
+    "text": "I like kheer the most.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.44
+  },
+  "m_ki1__pulao": {
+    "file": "audio/m_ki1__pulao.mp3",
+    "text": "I like pulao the most.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.41
+  },
+  "m_ki1__idli": {
+    "file": "audio/m_ki1__idli.mp3",
+    "text": "I like idli the most.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.38
+  },
+  "m_ki1__dosa": {
+    "file": "audio/m_ki1__dosa.mp3",
+    "text": "I like dosa the most.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.54
+  },
+  "m_ki1__pakora": {
+    "file": "audio/m_ki1__pakora.mp3",
+    "text": "I like pakoras the most.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.57
+  },
+  "a_ki2": {
+    "file": "audio/a_ki2.mp3",
+    "text": "Which vegetable did you cut today?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.8
+  },
+  "m_ki2__milk": {
+    "file": "audio/m_ki2__milk.mp3",
+    "text": "I used milk today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.28
+  },
+  "m_ki2__vegetables": {
+    "file": "audio/m_ki2__vegetables.mp3",
+    "text": "I used vegetables today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.59
+  },
+  "m_ki2__fruit": {
+    "file": "audio/m_ki2__fruit.mp3",
+    "text": "I used fruit today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.28
+  },
+  "m_ki2__rice": {
+    "file": "audio/m_ki2__rice.mp3",
+    "text": "I used rice today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.33
+  },
+  "m_ki2__bread": {
+    "file": "audio/m_ki2__bread.mp3",
+    "text": "I used bread today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.2
+  },
+  "m_ki2__sugar": {
+    "file": "audio/m_ki2__sugar.mp3",
+    "text": "I used sugar today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.36
+  },
+  "m_ki2__tea": {
+    "file": "audio/m_ki2__tea.mp3",
+    "text": "I used tea today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.18
+  },
+  "m_ki2__onions": {
+    "file": "audio/m_ki2__onions.mp3",
+    "text": "I used onions today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.41
+  },
+  "m_ki2__tomatoes": {
+    "file": "audio/m_ki2__tomatoes.mp3",
+    "text": "I used tomatoes today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.54
+  },
+  "m_ki2__potatoes": {
+    "file": "audio/m_ki2__potatoes.mp3",
+    "text": "I used potatoes today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.06
+  },
+  "m_ki2__apples": {
+    "file": "audio/m_ki2__apples.mp3",
+    "text": "I used apples today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.36
+  },
+  "m_ki2__bananas": {
+    "file": "audio/m_ki2__bananas.mp3",
+    "text": "I used bananas today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.59
+  },
+  "m_ki2__flour": {
+    "file": "audio/m_ki2__flour.mp3",
+    "text": "I used flour today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.36
+  },
+  "m_ki2__dal": {
+    "file": "audio/m_ki2__dal.mp3",
+    "text": "I used dal today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.04
+  },
+  "m_ki2__eggs": {
+    "file": "audio/m_ki2__eggs.mp3",
+    "text": "I used eggs today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.7
+  },
+  "m_ki2__oil": {
+    "file": "audio/m_ki2__oil.mp3",
+    "text": "I used oil today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.23
+  },
+  "m_ki2__salt": {
+    "file": "audio/m_ki2__salt.mp3",
+    "text": "I used salt today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.33
+  },
+  "m_ki2__spinach": {
+    "file": "audio/m_ki2__spinach.mp3",
+    "text": "I used spinach today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.41
+  },
+  "m_ki2__cauliflower": {
+    "file": "audio/m_ki2__cauliflower.mp3",
+    "text": "I used cauliflower today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.67
+  },
+  "m_ki2__peas": {
+    "file": "audio/m_ki2__peas.mp3",
+    "text": "I used peas today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.31
+  },
+  "m_ki2__carrots": {
+    "file": "audio/m_ki2__carrots.mp3",
+    "text": "I used carrots today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.44
+  },
+  "m_ki2__cucumber": {
+    "file": "audio/m_ki2__cucumber.mp3",
+    "text": "I used cucumber today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.52
+  },
+  "m_ki2__garlic": {
+    "file": "audio/m_ki2__garlic.mp3",
+    "text": "I used garlic today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.52
+  },
+  "m_ki2__ginger": {
+    "file": "audio/m_ki2__ginger.mp3",
+    "text": "I used ginger today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.36
+  },
+  "m_ki2__lemons": {
+    "file": "audio/m_ki2__lemons.mp3",
+    "text": "I used lemons today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.44
+  },
+  "m_ki2__curd": {
+    "file": "audio/m_ki2__curd.mp3",
+    "text": "I used curd today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.28
+  },
+  "m_ki2__butter": {
+    "file": "audio/m_ki2__butter.mp3",
+    "text": "I used butter today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.33
+  },
+  "m_ki2__ghee": {
+    "file": "audio/m_ki2__ghee.mp3",
+    "text": "I used ghee today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.15
+  },
+  "m_ki2__paneer": {
+    "file": "audio/m_ki2__paneer.mp3",
+    "text": "I used paneer today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.36
+  },
+  "m_ki2__biscuits": {
+    "file": "audio/m_ki2__biscuits.mp3",
+    "text": "I used biscuits today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.46
+  },
+  "m_ki2__nuts": {
+    "file": "audio/m_ki2__nuts.mp3",
+    "text": "I used nuts today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.36
+  },
+  "m_ki2__mangoes": {
+    "file": "audio/m_ki2__mangoes.mp3",
+    "text": "I used mangoes today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.52
+  },
+  "m_ki2__oranges": {
+    "file": "audio/m_ki2__oranges.mp3",
+    "text": "I used oranges today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.52
+  },
+  "m_ki2__grapes": {
+    "file": "audio/m_ki2__grapes.mp3",
+    "text": "I used grapes today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.41
+  },
+  "m_ki2__chillies": {
+    "file": "audio/m_ki2__chillies.mp3",
+    "text": "I used chillies today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.41
+  },
+  "m_ki2__coriander": {
+    "file": "audio/m_ki2__coriander.mp3",
+    "text": "I used coriander today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.62
+  },
+  "m_ki2__brinjal": {
+    "file": "audio/m_ki2__brinjal.mp3",
+    "text": "I used brinjal today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.41
+  },
+  "m_ki2__cabbage": {
+    "file": "audio/m_ki2__cabbage.mp3",
+    "text": "I used cabbage today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.38
+  },
+  "m_ki2__guava": {
+    "file": "audio/m_ki2__guava.mp3",
+    "text": "I used guavas today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.44
+  },
+  "m_ki2__pomegranate": {
+    "file": "audio/m_ki2__pomegranate.mp3",
+    "text": "I used pomegranates today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.78
+  },
+  "m_ki2__okra": {
+    "file": "audio/m_ki2__okra.mp3",
+    "text": "I used okra today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.28
+  },
+  "m_ki2__radish": {
+    "file": "audio/m_ki2__radish.mp3",
+    "text": "I used radish today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.38
+  },
+  "m_ki2__jaggery": {
+    "file": "audio/m_ki2__jaggery.mp3",
+    "text": "I used jaggery today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.46
+  },
+  "a_ki3": {
+    "file": "audio/a_ki3.mp3",
+    "text": "Do you make pickle at home?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.57
+  },
+  "m_ki3__yes": {
+    "file": "audio/m_ki3__yes.mp3",
+    "text": "Yes, I do.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.1
+  },
+  "m_ki3__no": {
+    "file": "audio/m_ki3__no.mp3",
+    "text": "No, I do not.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.33
+  },
+  "a_ki4": {
+    "file": "audio/a_ki4.mp3",
+    "text": "What sweet will you make next?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.75
+  },
+  "m_ki4__rice": {
+    "file": "audio/m_ki4__rice.mp3",
+    "text": "I will make rice next.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.67
+  },
+  "m_ki4__dal": {
+    "file": "audio/m_ki4__dal.mp3",
+    "text": "I will make dal next.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.46
+  },
+  "m_ki4__roti": {
+    "file": "audio/m_ki4__roti.mp3",
+    "text": "I will make roti next.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.62
+  },
+  "m_ki4__sabzi": {
+    "file": "audio/m_ki4__sabzi.mp3",
+    "text": "I will make sabzi next.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.72
+  },
+  "m_ki4__khichdi": {
+    "file": "audio/m_ki4__khichdi.mp3",
+    "text": "I will make khichdi next.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.67
+  },
+  "m_ki4__rajma": {
+    "file": "audio/m_ki4__rajma.mp3",
+    "text": "I will make rajma next.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.72
+  },
+  "m_ki4__paratha": {
+    "file": "audio/m_ki4__paratha.mp3",
+    "text": "I will make paratha next.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.65
+  },
+  "m_ki4__poha": {
+    "file": "audio/m_ki4__poha.mp3",
+    "text": "I will make poha next.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.65
+  },
+  "m_ki4__kheer": {
+    "file": "audio/m_ki4__kheer.mp3",
+    "text": "I will make kheer next.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.54
+  },
+  "m_ki4__pulao": {
+    "file": "audio/m_ki4__pulao.mp3",
+    "text": "I will make pulao next.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.62
+  },
+  "m_ki4__idli": {
+    "file": "audio/m_ki4__idli.mp3",
+    "text": "I will make idli next.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.52
+  },
+  "m_ki4__dosa": {
+    "file": "audio/m_ki4__dosa.mp3",
+    "text": "I will make dosa next.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.65
+  },
+  "m_ki4__pakora": {
+    "file": "audio/m_ki4__pakora.mp3",
+    "text": "I will make pakoras next.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.75
+  },
+  "a_cl1": {
+    "file": "audio/a_cl1.mp3",
+    "text": "What do you like to wear at home?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.96
+  },
+  "m_cl1__saree": {
+    "file": "audio/m_cl1__saree.mp3",
+    "text": "I like to wear a saree.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.57
+  },
+  "m_cl1__kurta": {
+    "file": "audio/m_cl1__kurta.mp3",
+    "text": "I like to wear a kurta.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.19
+  },
+  "m_cl1__salwar": {
+    "file": "audio/m_cl1__salwar.mp3",
+    "text": "I like to wear a salwar suit.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.61
+  },
+  "m_cl1__lehenga": {
+    "file": "audio/m_cl1__lehenga.mp3",
+    "text": "I like to wear a lehenga.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.54
+  },
+  "m_cl1__newclothes": {
+    "file": "audio/m_cl1__newclothes.mp3",
+    "text": "I like to wear new clothes.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.7
+  },
+  "a_cl2": {
+    "file": "audio/a_cl2.mp3",
+    "text": "Did you buy any clothes this month?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.01
+  },
+  "m_cl2__yes": {
+    "file": "audio/m_cl2__yes.mp3",
+    "text": "Yes, I did.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.07
+  },
+  "m_cl2__no": {
+    "file": "audio/m_cl2__no.mp3",
+    "text": "No, I did not.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.31
+  },
+  "a_cl3": {
+    "file": "audio/a_cl3.mp3",
+    "text": "Who gave you a nice present?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.01
+  },
+  "m_cl3__mil": {
+    "file": "audio/m_cl3__mil.mp3",
+    "text": "My mother-in-law gave me a present.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.06
+  },
+  "m_cl3__fil": {
+    "file": "audio/m_cl3__fil.mp3",
+    "text": "My father-in-law gave me a present.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.17
+  },
+  "m_cl3__dil": {
+    "file": "audio/m_cl3__dil.mp3",
+    "text": "My daughter-in-law gave me a present.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.04
+  },
+  "m_cl3__husband": {
+    "file": "audio/m_cl3__husband.mp3",
+    "text": "My husband gave me a present.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.99
+  },
+  "m_cl3__son": {
+    "file": "audio/m_cl3__son.mp3",
+    "text": "My son gave me a present.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.75
+  },
+  "m_cl3__daughter": {
+    "file": "audio/m_cl3__daughter.mp3",
+    "text": "My daughter gave me a present.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.78
+  },
+  "m_cl3__grandson": {
+    "file": "audio/m_cl3__grandson.mp3",
+    "text": "My grandson gave me a present.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.04
+  },
+  "m_cl3__granddaughter": {
+    "file": "audio/m_cl3__granddaughter.mp3",
+    "text": "My granddaughter gave me a present.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.96
+  },
+  "m_cl3__mother": {
+    "file": "audio/m_cl3__mother.mp3",
+    "text": "My mother gave me a present.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.8
+  },
+  "m_cl3__father": {
+    "file": "audio/m_cl3__father.mp3",
+    "text": "My father gave me a present.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.91
+  },
+  "m_cl3__sister": {
+    "file": "audio/m_cl3__sister.mp3",
+    "text": "My sister gave me a present.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.88
+  },
+  "m_cl3__brother": {
+    "file": "audio/m_cl3__brother.mp3",
+    "text": "My brother gave me a present.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.88
+  },
+  "m_cl3__friend": {
+    "file": "audio/m_cl3__friend.mp3",
+    "text": "My friend gave me a present.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.85
+  },
+  "m_cl3__neighbour": {
+    "file": "audio/m_cl3__neighbour.mp3",
+    "text": "My neighbour gave me a present.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.85
+  },
+  "a_cl4": {
+    "file": "audio/a_cl4.mp3",
+    "text": "What will you wear to a wedding?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.72
+  },
+  "m_cl4__saree": {
+    "file": "audio/m_cl4__saree.mp3",
+    "text": "I will wear a saree to the wedding.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.91
+  },
+  "m_cl4__kurta": {
+    "file": "audio/m_cl4__kurta.mp3",
+    "text": "I will wear a kurta to the wedding.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.56
+  },
+  "m_cl4__salwar": {
+    "file": "audio/m_cl4__salwar.mp3",
+    "text": "I will wear a salwar suit to the wedding.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.4
+  },
+  "m_cl4__lehenga": {
+    "file": "audio/m_cl4__lehenga.mp3",
+    "text": "I will wear a lehenga to the wedding.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.91
+  },
+  "m_cl4__newclothes": {
+    "file": "audio/m_cl4__newclothes.mp3",
+    "text": "I will wear new clothes to the wedding.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.14
+  },
+  "a_ga1": {
+    "file": "audio/a_ga1.mp3",
+    "text": "Which plant do you have at home?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.72
+  },
+  "m_ga1__tulsi": {
+    "file": "audio/m_ga1__tulsi.mp3",
+    "text": "I have tulsi at home.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.46
+  },
+  "m_ga1__roses": {
+    "file": "audio/m_ga1__roses.mp3",
+    "text": "I have roses at home.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.44
+  },
+  "m_ga1__marigold": {
+    "file": "audio/m_ga1__marigold.mp3",
+    "text": "I have marigolds at home.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.7
+  },
+  "m_ga1__mint": {
+    "file": "audio/m_ga1__mint.mp3",
+    "text": "I have mint at home.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.25
+  },
+  "m_ga1__aloevera": {
+    "file": "audio/m_ga1__aloevera.mp3",
+    "text": "I have aloe vera at home.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.59
+  },
+  "m_ga1__moneyplant": {
+    "file": "audio/m_ga1__moneyplant.mp3",
+    "text": "I have a money plant at home.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.7
+  },
+  "a_ga2": {
+    "file": "audio/a_ga2.mp3",
+    "text": "Did you water the plants today?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.57
+  },
+  "m_ga2__yes": {
+    "file": "audio/m_ga2__yes.mp3",
+    "text": "Yes, I did.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.07
+  },
+  "m_ga2__no": {
+    "file": "audio/m_ga2__no.mp3",
+    "text": "No, I did not.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.46
+  },
+  "a_ga3": {
+    "file": "audio/a_ga3.mp3",
+    "text": "What will you grow next?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.44
+  },
+  "m_ga3__tulsi": {
+    "file": "audio/m_ga3__tulsi.mp3",
+    "text": "I will grow tulsi.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.46
+  },
+  "m_ga3__roses": {
+    "file": "audio/m_ga3__roses.mp3",
+    "text": "I will grow roses.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.31
+  },
+  "m_ga3__marigold": {
+    "file": "audio/m_ga3__marigold.mp3",
+    "text": "I will grow marigolds.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.46
+  },
+  "m_ga3__mint": {
+    "file": "audio/m_ga3__mint.mp3",
+    "text": "I will grow mint.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.2
+  },
+  "m_ga3__aloevera": {
+    "file": "audio/m_ga3__aloevera.mp3",
+    "text": "I will grow aloe vera.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.49
+  },
+  "m_ga3__moneyplant": {
+    "file": "audio/m_ga3__moneyplant.mp3",
+    "text": "I will grow a money plant.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.72
+  },
+  "a_ga4": {
+    "file": "audio/a_ga4.mp3",
+    "text": "Do you like flowers?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.28
+  },
+  "m_ga4__yes": {
+    "file": "audio/m_ga4__yes.mp3",
+    "text": "Yes, I do.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.1
+  },
+  "m_ga4__no": {
+    "file": "audio/m_ga4__no.mp3",
+    "text": "No, I do not.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.33
+  },
+  "a_er1": {
+    "file": "audio/a_er1.mp3",
+    "text": "Where did you go this week?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.38
+  },
+  "m_er1__market": {
+    "file": "audio/m_er1__market.mp3",
+    "text": "I went to the market this week.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.01
+  },
+  "m_er1__temple": {
+    "file": "audio/m_er1__temple.mp3",
+    "text": "I went to the temple this week.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.91
+  },
+  "m_er1__park": {
+    "file": "audio/m_er1__park.mp3",
+    "text": "I went to the park this week.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.06
+  },
+  "m_er1__garden": {
+    "file": "audio/m_er1__garden.mp3",
+    "text": "I went to the garden this week.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.75
+  },
+  "m_er1__shop": {
+    "file": "audio/m_er1__shop.mp3",
+    "text": "I went to the shop this week.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.75
+  },
+  "m_er1__school": {
+    "file": "audio/m_er1__school.mp3",
+    "text": "I went to the school this week.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.75
+  },
+  "m_er1__hospital": {
+    "file": "audio/m_er1__hospital.mp3",
+    "text": "I went to the hospital this week.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.93
+  },
+  "m_er1__bank": {
+    "file": "audio/m_er1__bank.mp3",
+    "text": "I went to the bank this week.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.67
+  },
+  "m_er1__station": {
+    "file": "audio/m_er1__station.mp3",
+    "text": "I went to the station this week.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.91
+  },
+  "m_er1__postoffice": {
+    "file": "audio/m_er1__postoffice.mp3",
+    "text": "I went to the post office this week.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.12
+  },
+  "m_er1__relative": {
+    "file": "audio/m_er1__relative.mp3",
+    "text": "I went to my relative’s house this week.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.35
+  },
+  "m_er1__doctor": {
+    "file": "audio/m_er1__doctor.mp3",
+    "text": "I went to the doctor this week.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.85
+  },
+  "a_er2": {
+    "file": "audio/a_er2.mp3",
+    "text": "Did you pay any bill?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.23
+  },
+  "m_er2__yes": {
+    "file": "audio/m_er2__yes.mp3",
+    "text": "Yes, I did.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.07
+  },
+  "m_er2__no": {
+    "file": "audio/m_er2__no.mp3",
+    "text": "No, I did not.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.46
+  },
+  "a_er3": {
+    "file": "audio/a_er3.mp3",
+    "text": "How will you go there next time?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.8
+  },
+  "m_er3__bus": {
+    "file": "audio/m_er3__bus.mp3",
+    "text": "I will take the bus.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.33
+  },
+  "m_er3__auto": {
+    "file": "audio/m_er3__auto.mp3",
+    "text": "I will take the auto.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.46
+  },
+  "m_er3__taxi": {
+    "file": "audio/m_er3__taxi.mp3",
+    "text": "I will take the taxi.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.57
+  },
+  "m_er3__train": {
+    "file": "audio/m_er3__train.mp3",
+    "text": "I will take the train.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.41
+  },
+  "m_er3__car": {
+    "file": "audio/m_er3__car.mp3",
+    "text": "I will take the car.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.52
+  },
+  "a_er4": {
+    "file": "audio/a_er4.mp3",
+    "text": "Who will you take with you?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.33
+  },
+  "m_er4__mil": {
+    "file": "audio/m_er4__mil.mp3",
+    "text": "I will take my mother-in-law with me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.01
+  },
+  "m_er4__fil": {
+    "file": "audio/m_er4__fil.mp3",
+    "text": "I will take my father-in-law with me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.3
+  },
+  "m_er4__dil": {
+    "file": "audio/m_er4__dil.mp3",
+    "text": "I will take my daughter-in-law with me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.22
+  },
+  "m_er4__husband": {
+    "file": "audio/m_er4__husband.mp3",
+    "text": "I will take my husband with me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.12
+  },
+  "m_er4__son": {
+    "file": "audio/m_er4__son.mp3",
+    "text": "I will take my son with me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.93
+  },
+  "m_er4__daughter": {
+    "file": "audio/m_er4__daughter.mp3",
+    "text": "I will take my daughter with me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.93
+  },
+  "m_er4__grandson": {
+    "file": "audio/m_er4__grandson.mp3",
+    "text": "I will take my grandson with me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.25
+  },
+  "m_er4__granddaughter": {
+    "file": "audio/m_er4__granddaughter.mp3",
+    "text": "I will take my granddaughter with me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.01
+  },
+  "m_er4__mother": {
+    "file": "audio/m_er4__mother.mp3",
+    "text": "I will take my mother with me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.93
+  },
+  "m_er4__father": {
+    "file": "audio/m_er4__father.mp3",
+    "text": "I will take my father with me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.04
+  },
+  "m_er4__sister": {
+    "file": "audio/m_er4__sister.mp3",
+    "text": "I will take my sister with me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.01
+  },
+  "m_er4__brother": {
+    "file": "audio/m_er4__brother.mp3",
+    "text": "I will take my brother with me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.04
+  },
+  "m_er4__friend": {
+    "file": "audio/m_er4__friend.mp3",
+    "text": "I will take my friend with me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.01
+  },
+  "m_er4__neighbour": {
+    "file": "audio/m_er4__neighbour.mp3",
+    "text": "I will take my neighbour with me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.99
+  },
+  "a_ni1": {
+    "file": "audio/a_ni1.mp3",
+    "text": "What time do you go to bed?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.59
+  },
+  "m_ni1__five": {
+    "file": "audio/m_ni1__five.mp3",
+    "text": "I go to bed at five.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.28
+  },
+  "m_ni1__six": {
+    "file": "audio/m_ni1__six.mp3",
+    "text": "I go to bed at six.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.33
+  },
+  "m_ni1__seven": {
+    "file": "audio/m_ni1__seven.mp3",
+    "text": "I go to bed at seven.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.44
+  },
+  "m_ni1__eight": {
+    "file": "audio/m_ni1__eight.mp3",
+    "text": "I go to bed at eight.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.31
+  },
+  "m_ni1__nine": {
+    "file": "audio/m_ni1__nine.mp3",
+    "text": "I go to bed at nine.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.38
+  },
+  "m_ni1__ten": {
+    "file": "audio/m_ni1__ten.mp3",
+    "text": "I go to bed at ten.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.33
+  },
+  "a_ni2": {
+    "file": "audio/a_ni2.mp3",
+    "text": "What do you drink before bed?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.7
+  },
+  "m_ni2__lemonwater": {
+    "file": "audio/m_ni2__lemonwater.mp3",
+    "text": "I drink lemon water before bed.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.04
+  },
+  "m_ni2__tea": {
+    "file": "audio/m_ni2__tea.mp3",
+    "text": "I drink tea before bed.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.52
+  },
+  "m_ni2__coffee": {
+    "file": "audio/m_ni2__coffee.mp3",
+    "text": "I drink coffee before bed.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.75
+  },
+  "m_ni2__milk": {
+    "file": "audio/m_ni2__milk.mp3",
+    "text": "I drink milk before bed.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.65
+  },
+  "m_ni2__water": {
+    "file": "audio/m_ni2__water.mp3",
+    "text": "I drink water before bed.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.67
+  },
+  "a_ni3": {
+    "file": "audio/a_ni3.mp3",
+    "text": "Did you lock the door last night?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.96
+  },
+  "m_ni3__yes": {
+    "file": "audio/m_ni3__yes.mp3",
+    "text": "Yes, I did.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.07
+  },
+  "m_ni3__no": {
+    "file": "audio/m_ni3__no.mp3",
+    "text": "No, I did not.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.46
+  },
+  "a_ni4": {
+    "file": "audio/a_ni4.mp3",
+    "text": "What will you do first tomorrow morning?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.06
+  },
+  "m_ni4__clean": {
+    "file": "audio/m_ni4__clean.mp3",
+    "text": "I will clean the house first.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.67
+  },
+  "m_ni4__wash": {
+    "file": "audio/m_ni4__wash.mp3",
+    "text": "I will wash the clothes first.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.75
+  },
+  "m_ni4__cook": {
+    "file": "audio/m_ni4__cook.mp3",
+    "text": "I will cook the food first.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.59
+  },
+  "m_ni4__tv": {
+    "file": "audio/m_ni4__tv.mp3",
+    "text": "I will watch TV first.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.57
+  },
+  "m_ni4__walk": {
+    "file": "audio/m_ni4__walk.mp3",
+    "text": "I will go for a walk first.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.67
+  },
+  "m_ni4__pray": {
+    "file": "audio/m_ni4__pray.mp3",
+    "text": "I will pray first.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.2
+  },
+  "a_ch1": {
+    "file": "audio/a_ch1.mp3",
+    "text": "Which city did you live in as a child?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.01
+  },
+  "m_ch1__delhi": {
+    "file": "audio/m_ch1__delhi.mp3",
+    "text": "I lived in Delhi.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.2
+  },
+  "m_ch1__mumbai": {
+    "file": "audio/m_ch1__mumbai.mp3",
+    "text": "I lived in Mumbai.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.28
+  },
+  "m_ch1__jaipur": {
+    "file": "audio/m_ch1__jaipur.mp3",
+    "text": "I lived in Jaipur.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.28
+  },
+  "m_ch1__agra": {
+    "file": "audio/m_ch1__agra.mp3",
+    "text": "I lived in Agra.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.25
+  },
+  "m_ch1__varanasi": {
+    "file": "audio/m_ch1__varanasi.mp3",
+    "text": "I lived in Varanasi.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.57
+  },
+  "m_ch1__haridwar": {
+    "file": "audio/m_ch1__haridwar.mp3",
+    "text": "I lived in Haridwar.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.33
+  },
+  "m_ch1__kolkata": {
+    "file": "audio/m_ch1__kolkata.mp3",
+    "text": "I lived in Kolkata.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.46
+  },
+  "m_ch1__chennai": {
+    "file": "audio/m_ch1__chennai.mp3",
+    "text": "I lived in Chennai.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.36
+  },
+  "a_ch2": {
+    "file": "audio/a_ch2.mp3",
+    "text": "Did you play games with your friends?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.88
+  },
+  "m_ch2__yes": {
+    "file": "audio/m_ch2__yes.mp3",
+    "text": "Yes, I did.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.07
+  },
+  "m_ch2__no": {
+    "file": "audio/m_ch2__no.mp3",
+    "text": "No, I did not.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.46
+  },
+  "a_ch3": {
+    "file": "audio/a_ch3.mp3",
+    "text": "Who cooked for you when you were small?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.75
+  },
+  "m_ch3__mil": {
+    "file": "audio/m_ch3__mil.mp3",
+    "text": "My mother-in-law cooked for me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.65
+  },
+  "m_ch3__fil": {
+    "file": "audio/m_ch3__fil.mp3",
+    "text": "My father-in-law cooked for me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.72
+  },
+  "m_ch3__dil": {
+    "file": "audio/m_ch3__dil.mp3",
+    "text": "My daughter-in-law cooked for me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.31
+  },
+  "m_ch3__husband": {
+    "file": "audio/m_ch3__husband.mp3",
+    "text": "My husband cooked for me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.46
+  },
+  "m_ch3__son": {
+    "file": "audio/m_ch3__son.mp3",
+    "text": "My son cooked for me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.41
+  },
+  "m_ch3__daughter": {
+    "file": "audio/m_ch3__daughter.mp3",
+    "text": "My daughter cooked for me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.36
+  },
+  "m_ch3__grandson": {
+    "file": "audio/m_ch3__grandson.mp3",
+    "text": "My grandson cooked for me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.7
+  },
+  "m_ch3__granddaughter": {
+    "file": "audio/m_ch3__granddaughter.mp3",
+    "text": "My granddaughter cooked for me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.57
+  },
+  "m_ch3__mother": {
+    "file": "audio/m_ch3__mother.mp3",
+    "text": "My mother cooked for me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.38
+  },
+  "m_ch3__father": {
+    "file": "audio/m_ch3__father.mp3",
+    "text": "My father cooked for me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.46
+  },
+  "m_ch3__sister": {
+    "file": "audio/m_ch3__sister.mp3",
+    "text": "My sister cooked for me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.44
+  },
+  "m_ch3__brother": {
+    "file": "audio/m_ch3__brother.mp3",
+    "text": "My brother cooked for me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.52
+  },
+  "m_ch3__friend": {
+    "file": "audio/m_ch3__friend.mp3",
+    "text": "My friend cooked for me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.44
+  },
+  "m_ch3__neighbour": {
+    "file": "audio/m_ch3__neighbour.mp3",
+    "text": "My neighbour cooked for me.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.44
+  },
+  "a_ch4": {
+    "file": "audio/a_ch4.mp3",
+    "text": "Which food did you love as a child?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.06
+  },
+  "m_ch4__rice": {
+    "file": "audio/m_ch4__rice.mp3",
+    "text": "I loved rice.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.04
+  },
+  "m_ch4__dal": {
+    "file": "audio/m_ch4__dal.mp3",
+    "text": "I loved dal.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.02
+  },
+  "m_ch4__roti": {
+    "file": "audio/m_ch4__roti.mp3",
+    "text": "I loved roti.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.18
+  },
+  "m_ch4__sabzi": {
+    "file": "audio/m_ch4__sabzi.mp3",
+    "text": "I loved sabzi.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.31
+  },
+  "m_ch4__khichdi": {
+    "file": "audio/m_ch4__khichdi.mp3",
+    "text": "I loved khichdi.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.23
+  },
+  "m_ch4__rajma": {
+    "file": "audio/m_ch4__rajma.mp3",
+    "text": "I loved rajma.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.25
+  },
+  "m_ch4__paratha": {
+    "file": "audio/m_ch4__paratha.mp3",
+    "text": "I loved paratha.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.23
+  },
+  "m_ch4__poha": {
+    "file": "audio/m_ch4__poha.mp3",
+    "text": "I loved poha.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.18
+  },
+  "m_ch4__kheer": {
+    "file": "audio/m_ch4__kheer.mp3",
+    "text": "I loved kheer.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.04
+  },
+  "m_ch4__pulao": {
+    "file": "audio/m_ch4__pulao.mp3",
+    "text": "I loved pulao.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.1
+  },
+  "m_ch4__idli": {
+    "file": "audio/m_ch4__idli.mp3",
+    "text": "I loved idli.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.04
+  },
+  "m_ch4__dosa": {
+    "file": "audio/m_ch4__dosa.mp3",
+    "text": "I loved dosa.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.18
+  },
+  "m_ch4__pakora": {
+    "file": "audio/m_ch4__pakora.mp3",
+    "text": "I loved pakoras.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.23
+  },
+  "a_ho1": {
+    "file": "audio/a_ho1.mp3",
+    "text": "What do you enjoy in your free time?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.14
+  },
+  "m_ho1__music": {
+    "file": "audio/m_ho1__music.mp3",
+    "text": "I like music.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.18
+  },
+  "m_ho1__reading": {
+    "file": "audio/m_ho1__reading.mp3",
+    "text": "I like reading.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.1
+  },
+  "m_ho1__gardening": {
+    "file": "audio/m_ho1__gardening.mp3",
+    "text": "I like gardening.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.33
+  },
+  "m_ho1__stitching": {
+    "file": "audio/m_ho1__stitching.mp3",
+    "text": "I like stitching.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.23
+  },
+  "m_ho1__walking": {
+    "file": "audio/m_ho1__walking.mp3",
+    "text": "I like walking.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.15
+  },
+  "m_ho1__cooking": {
+    "file": "audio/m_ho1__cooking.mp3",
+    "text": "I like cooking.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.12
+  },
+  "a_ho2": {
+    "file": "audio/a_ho2.mp3",
+    "text": "Do you sing at home?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 0.97
+  },
+  "m_ho2__yes": {
+    "file": "audio/m_ho2__yes.mp3",
+    "text": "Yes, I do.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.1
+  },
+  "m_ho2__no": {
+    "file": "audio/m_ho2__no.mp3",
+    "text": "No, I do not.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.33
+  },
+  "a_ho3": {
+    "file": "audio/a_ho3.mp3",
+    "text": "Did you listen to music today?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.62
+  },
+  "m_ho3__yes": {
+    "file": "audio/m_ho3__yes.mp3",
+    "text": "Yes, I did.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.07
+  },
+  "m_ho3__no": {
+    "file": "audio/m_ho3__no.mp3",
+    "text": "No, I did not.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.46
+  },
+  "a_ho4": {
+    "file": "audio/a_ho4.mp3",
+    "text": "What new thing will you learn?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.49
+  },
+  "m_ho4__music": {
+    "file": "audio/m_ho4__music.mp3",
+    "text": "I will learn music.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.23
+  },
+  "m_ho4__reading": {
+    "file": "audio/m_ho4__reading.mp3",
+    "text": "I will learn reading.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.23
+  },
+  "m_ho4__gardening": {
+    "file": "audio/m_ho4__gardening.mp3",
+    "text": "I will learn gardening.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.41
+  },
+  "m_ho4__stitching": {
+    "file": "audio/m_ho4__stitching.mp3",
+    "text": "I will learn stitching.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.33
+  },
+  "m_ho4__walking": {
+    "file": "audio/m_ho4__walking.mp3",
+    "text": "I will learn walking.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.28
+  },
+  "m_ho4__cooking": {
+    "file": "audio/m_ho4__cooking.mp3",
+    "text": "I will learn cooking.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.25
+  },
+  "a_nb1": {
+    "file": "audio/a_nb1.mp3",
+    "text": "Who did you greet today?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.28
+  },
+  "m_nb1__mil": {
+    "file": "audio/m_nb1__mil.mp3",
+    "text": "I met my mother-in-law today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.78
+  },
+  "m_nb1__fil": {
+    "file": "audio/m_nb1__fil.mp3",
+    "text": "I met my father-in-law today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.85
+  },
+  "m_nb1__dil": {
+    "file": "audio/m_nb1__dil.mp3",
+    "text": "I met my daughter-in-law today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.78
+  },
+  "m_nb1__husband": {
+    "file": "audio/m_nb1__husband.mp3",
+    "text": "I met my husband today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.72
+  },
+  "m_nb1__son": {
+    "file": "audio/m_nb1__son.mp3",
+    "text": "I met my son today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.54
+  },
+  "m_nb1__daughter": {
+    "file": "audio/m_nb1__daughter.mp3",
+    "text": "I met my daughter today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.54
+  },
+  "m_nb1__grandson": {
+    "file": "audio/m_nb1__grandson.mp3",
+    "text": "I met my grandson today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.83
+  },
+  "m_nb1__granddaughter": {
+    "file": "audio/m_nb1__granddaughter.mp3",
+    "text": "I met my granddaughter today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.72
+  },
+  "m_nb1__mother": {
+    "file": "audio/m_nb1__mother.mp3",
+    "text": "I met my mother today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.52
+  },
+  "m_nb1__father": {
+    "file": "audio/m_nb1__father.mp3",
+    "text": "I met my father today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.59
+  },
+  "m_nb1__sister": {
+    "file": "audio/m_nb1__sister.mp3",
+    "text": "I met my sister today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.59
+  },
+  "m_nb1__brother": {
+    "file": "audio/m_nb1__brother.mp3",
+    "text": "I met my brother today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.62
+  },
+  "m_nb1__friend": {
+    "file": "audio/m_nb1__friend.mp3",
+    "text": "I met my friend today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.59
+  },
+  "m_nb1__neighbour": {
+    "file": "audio/m_nb1__neighbour.mp3",
+    "text": "I met my neighbour today.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.54
+  },
+  "a_nb2": {
+    "file": "audio/a_nb2.mp3",
+    "text": "Do you help your neighbours?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.46
+  },
+  "m_nb2__yes": {
+    "file": "audio/m_nb2__yes.mp3",
+    "text": "Yes, I do.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.1
+  },
+  "m_nb2__no": {
+    "file": "audio/m_nb2__no.mp3",
+    "text": "No, I do not.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.33
+  },
+  "a_nb3": {
+    "file": "audio/a_nb3.mp3",
+    "text": "What did they send to your house?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.67
+  },
+  "m_nb3__rice": {
+    "file": "audio/m_nb3__rice.mp3",
+    "text": "They sent rice.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.15
+  },
+  "m_nb3__dal": {
+    "file": "audio/m_nb3__dal.mp3",
+    "text": "They sent dal.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.07
+  },
+  "m_nb3__roti": {
+    "file": "audio/m_nb3__roti.mp3",
+    "text": "They sent roti.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.23
+  },
+  "m_nb3__sabzi": {
+    "file": "audio/m_nb3__sabzi.mp3",
+    "text": "They sent sabzi.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.36
+  },
+  "m_nb3__khichdi": {
+    "file": "audio/m_nb3__khichdi.mp3",
+    "text": "They sent khichdi.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.36
+  },
+  "m_nb3__rajma": {
+    "file": "audio/m_nb3__rajma.mp3",
+    "text": "They sent rajma.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.31
+  },
+  "m_nb3__paratha": {
+    "file": "audio/m_nb3__paratha.mp3",
+    "text": "They sent paratha.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.28
+  },
+  "m_nb3__poha": {
+    "file": "audio/m_nb3__poha.mp3",
+    "text": "They sent poha.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.23
+  },
+  "m_nb3__kheer": {
+    "file": "audio/m_nb3__kheer.mp3",
+    "text": "They sent kheer.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.07
+  },
+  "m_nb3__pulao": {
+    "file": "audio/m_nb3__pulao.mp3",
+    "text": "They sent pulao.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.23
+  },
+  "m_nb3__idli": {
+    "file": "audio/m_nb3__idli.mp3",
+    "text": "They sent idli.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.12
+  },
+  "m_nb3__dosa": {
+    "file": "audio/m_nb3__dosa.mp3",
+    "text": "They sent dosa.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.18
+  },
+  "m_nb3__pakora": {
+    "file": "audio/m_nb3__pakora.mp3",
+    "text": "They sent pakoras.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.25
+  },
+  "a_nb4": {
+    "file": "audio/a_nb4.mp3",
+    "text": "Where will you walk with your neighbour?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.96
+  },
+  "m_nb4__market": {
+    "file": "audio/m_nb4__market.mp3",
+    "text": "We will walk to the market.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.91
+  },
+  "m_nb4__temple": {
+    "file": "audio/m_nb4__temple.mp3",
+    "text": "We will walk to the temple.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.59
+  },
+  "m_nb4__park": {
+    "file": "audio/m_nb4__park.mp3",
+    "text": "We will walk to the park.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.72
+  },
+  "m_nb4__garden": {
+    "file": "audio/m_nb4__garden.mp3",
+    "text": "We will walk to the garden.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.72
+  },
+  "m_nb4__shop": {
+    "file": "audio/m_nb4__shop.mp3",
+    "text": "We will walk to the shop.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.44
+  },
+  "m_nb4__school": {
+    "file": "audio/m_nb4__school.mp3",
+    "text": "We will walk to the school.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.62
+  },
+  "m_nb4__hospital": {
+    "file": "audio/m_nb4__hospital.mp3",
+    "text": "We will walk to the hospital.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.67
+  },
+  "m_nb4__bank": {
+    "file": "audio/m_nb4__bank.mp3",
+    "text": "We will walk to the bank.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.41
+  },
+  "m_nb4__station": {
+    "file": "audio/m_nb4__station.mp3",
+    "text": "We will walk to the station.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.75
+  },
+  "m_nb4__postoffice": {
+    "file": "audio/m_nb4__postoffice.mp3",
+    "text": "We will walk to the post office.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.75
+  },
+  "m_nb4__relative": {
+    "file": "audio/m_nb4__relative.mp3",
+    "text": "We will walk to my relative’s house.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.06
+  },
+  "m_nb4__doctor": {
+    "file": "audio/m_nb4__doctor.mp3",
+    "text": "We will walk to the doctor.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.62
+  },
+  "a_en1": {
+    "file": "audio/a_en1.mp3",
+    "text": "Did you practise English yesterday?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.83
+  },
+  "m_en1__yes": {
+    "file": "audio/m_en1__yes.mp3",
+    "text": "Yes, I did.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.07
+  },
+  "m_en1__no": {
+    "file": "audio/m_en1__no.mp3",
+    "text": "No, I did not.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.46
+  },
+  "a_en2": {
+    "file": "audio/a_en2.mp3",
+    "text": "Who do you want to speak English with?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.91
+  },
+  "m_en2__mil": {
+    "file": "audio/m_en2__mil.mp3",
+    "text": "I want to speak with my mother-in-law.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.22
+  },
+  "m_en2__fil": {
+    "file": "audio/m_en2__fil.mp3",
+    "text": "I want to speak with my father-in-law.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.35
+  },
+  "m_en2__dil": {
+    "file": "audio/m_en2__dil.mp3",
+    "text": "I want to speak with my daughter-in-law.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.25
+  },
+  "m_en2__husband": {
+    "file": "audio/m_en2__husband.mp3",
+    "text": "I want to speak with my husband.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.14
+  },
+  "m_en2__son": {
+    "file": "audio/m_en2__son.mp3",
+    "text": "I want to speak with my son.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.93
+  },
+  "m_en2__daughter": {
+    "file": "audio/m_en2__daughter.mp3",
+    "text": "I want to speak with my daughter.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.99
+  },
+  "m_en2__grandson": {
+    "file": "audio/m_en2__grandson.mp3",
+    "text": "I want to speak with my grandson.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.22
+  },
+  "m_en2__granddaughter": {
+    "file": "audio/m_en2__granddaughter.mp3",
+    "text": "I want to speak with my granddaughter.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.19
+  },
+  "m_en2__mother": {
+    "file": "audio/m_en2__mother.mp3",
+    "text": "I want to speak with my mother.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.04
+  },
+  "m_en2__father": {
+    "file": "audio/m_en2__father.mp3",
+    "text": "I want to speak with my father.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.12
+  },
+  "m_en2__sister": {
+    "file": "audio/m_en2__sister.mp3",
+    "text": "I want to speak with my sister.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.09
+  },
+  "m_en2__brother": {
+    "file": "audio/m_en2__brother.mp3",
+    "text": "I want to speak with my brother.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.12
+  },
+  "m_en2__friend": {
+    "file": "audio/m_en2__friend.mp3",
+    "text": "I want to speak with my friend.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.01
+  },
+  "m_en2__neighbour": {
+    "file": "audio/m_en2__neighbour.mp3",
+    "text": "I want to speak with my neighbour.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.04
+  },
+  "a_en3": {
+    "file": "audio/a_en3.mp3",
+    "text": "Do you watch English shows?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.57
+  },
+  "m_en3__yes": {
+    "file": "audio/m_en3__yes.mp3",
+    "text": "Yes, I do.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.1
+  },
+  "m_en3__no": {
+    "file": "audio/m_en3__no.mp3",
+    "text": "No, I do not.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.33
+  },
+  "a_en4": {
+    "file": "audio/a_en4.mp3",
+    "text": "When will you practise tomorrow?",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.83
+  },
+  "m_en4__five": {
+    "file": "audio/m_en4__five.mp3",
+    "text": "I will practise at five.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.54
+  },
+  "m_en4__six": {
+    "file": "audio/m_en4__six.mp3",
+    "text": "I will practise at six.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.57
+  },
+  "m_en4__seven": {
+    "file": "audio/m_en4__seven.mp3",
+    "text": "I will practise at seven.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.67
+  },
+  "m_en4__eight": {
+    "file": "audio/m_en4__eight.mp3",
+    "text": "I will practise at eight.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.52
+  },
+  "m_en4__nine": {
+    "file": "audio/m_en4__nine.mp3",
+    "text": "I will practise at nine.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.62
+  },
+  "m_en4__ten": {
+    "file": "audio/m_en4__ten.mp3",
+    "text": "I will practise at ten.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 1.54
+  },
   "rx_place_market": {
     "file": "audio/rx_place_market.mp3",
     "text": "Oh, the market. Lovely.",
@@ -4577,5 +6785,77 @@ window.EE_AUDIO = {
     "text": "A cloudy day. Pleasant.",
     "voice": "Tara (macOS system voice, en_IN)",
     "seconds": 1.91
+  },
+  "rx_plant_tulsi": {
+    "file": "audio/rx_plant_tulsi.mp3",
+    "text": "Tulsi. How nice and green!",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.25
+  },
+  "rx_plant_roses": {
+    "file": "audio/rx_plant_roses.mp3",
+    "text": "Roses. How nice and green!",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.32
+  },
+  "rx_plant_marigold": {
+    "file": "audio/rx_plant_marigold.mp3",
+    "text": "Marigolds. How nice and green!",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.85
+  },
+  "rx_plant_mint": {
+    "file": "audio/rx_plant_mint.mp3",
+    "text": "Mint. How nice and green!",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.09
+  },
+  "rx_plant_aloevera": {
+    "file": "audio/rx_plant_aloevera.mp3",
+    "text": "Aloe vera. How nice and green!",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 3.13
+  },
+  "rx_plant_moneyplant": {
+    "file": "audio/rx_plant_moneyplant.mp3",
+    "text": "A money plant. How nice and green!",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.19
+  },
+  "rx_hobby_music": {
+    "file": "audio/rx_hobby_music.mp3",
+    "text": "Music. That is a lovely hobby.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.35
+  },
+  "rx_hobby_reading": {
+    "file": "audio/rx_hobby_reading.mp3",
+    "text": "Reading. That is a lovely hobby.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.32
+  },
+  "rx_hobby_gardening": {
+    "file": "audio/rx_hobby_gardening.mp3",
+    "text": "Gardening. That is a lovely hobby.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.93
+  },
+  "rx_hobby_stitching": {
+    "file": "audio/rx_hobby_stitching.mp3",
+    "text": "Stitching. That is a lovely hobby.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.38
+  },
+  "rx_hobby_walking": {
+    "file": "audio/rx_hobby_walking.mp3",
+    "text": "Walking. That is a lovely hobby.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.32
+  },
+  "rx_hobby_cooking": {
+    "file": "audio/rx_hobby_cooking.mp3",
+    "text": "Cooking. That is a lovely hobby.",
+    "voice": "Tara (macOS system voice, en_IN)",
+    "seconds": 2.3
   }
 };

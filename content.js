@@ -188,6 +188,22 @@
       W('kolkata', 'Kolkata', 'कोलकाता', 'm', ['kolkata', 'calcutta'], ['कोलकाता', 'कलकत्ता']),
       W('chennai', 'Chennai', 'चेन्नई', 'm', ['chennai', 'madras'], ['चेन्नई', 'मद्रास'])
     ],
+    hobby: [
+      W('music', 'music', 'संगीत', 'm', ['music', 'songs?', 'singing', 'bhajans?', 'gaana'], ['संगीत', 'गाना', 'गाने', 'भजन']),
+      W('reading', 'reading', 'पढ़ना', 'm', ['reading', 'books?', 'newspaper'], ['पढ़', 'किताब', 'अखबार']),
+      W('gardening', 'gardening', 'बागवानी', 'f', ['gardening', 'plants?'], ['बागवानी', 'पौधे']),
+      W('stitching', 'stitching', 'सिलाई', 'f', ['stitching', 'sewing', 'knitting', 'silai'], ['सिलाई', 'बुनाई']),
+      W('walking', 'walking', 'टहलना', 'm', ['walking', 'walks?'], ['टहल', 'सैर']),
+      W('cooking', 'cooking', 'खाना बनाना', 'm', ['cooking'], ['खाना बनाना'])
+    ],
+    plant: [
+      W('tulsi', 'tulsi', 'तुलसी', 'f', ['tulsi', 'basil'], ['तुलसी']),
+      W('roses', 'roses', 'गुलाब', 'mp', ['roses?', 'gulab'], ['गुलाब']),
+      W('marigold', 'marigolds', 'गेंदा', 'm', ['marigolds?', 'genda'], ['गेंदा', 'गेंदे']),
+      W('mint', 'mint', 'पुदीना', 'm', ['mint', 'pudina'], ['पुदीना']),
+      W('aloevera', 'aloe vera', 'एलोवेरा', 'm', ['aloe vera', 'aloe'], ['एलोवेरा', 'घृतकुमारी']),
+      W('moneyplant', 'a money plant', 'मनी प्लांट', 'm', ['money plant'], ['मनी प्लांट'])
+    ],
     weather: [
       W('hot', 'hot', 'गर्मी', 'f', ['hot', 'warm', 'garmi'], ['गर्म', 'गरम'],
         { hp: 'आज गर्मी है।', rx: 'Yes, it is hot. Drink plenty of water.', rxHi: 'हाँ, गर्मी है। खूब पानी पीजिए।' }),
@@ -214,7 +230,10 @@
     love: { hi: 'बहुत पसंद करना' }, visit: { hi: 'जाना/मिलने जाना' }, watch: { hi: 'देखना' }, pray: { hi: 'पूजा करना' },
     clean: { hi: 'साफ़ करना' }, wash: { hi: 'धोना' }, sleep: { past: 'slept', hi: 'सोना' }, have: { past: 'had', s: 'has', hi: 'पीना/खाना' },
     stay: { hi: 'रहना' }, help: { hi: 'मदद करना' }, want: { hi: 'चाहना' }, wear: { past: 'wore', hi: 'पहनना' },
-    use: { hi: 'इस्तेमाल करना' }, travel: { hi: 'सफ़र करना' }
+    use: { hi: 'इस्तेमाल करना' }, travel: { hi: 'सफ़र करना' }, offer: { hi: 'चढ़ाना' }, serve: { hi: 'परोसना' },
+    water: { hi: 'पानी देना' }, grow: { past: 'grew', hi: 'उगाना' }, pay: { past: 'paid', hi: 'पैसे देना' }, play: { hi: 'खेलना' },
+    sing: { past: 'sang', hi: 'गाना' }, walk: { hi: 'टहलना' }, give: { past: 'gave', hi: 'देना' }, send: { past: 'sent', hi: 'भेजना' },
+    keep: { past: 'kept', hi: 'रखना' }, study: { past: 'studied', s: 'studies', hi: 'पढ़ना' }, listen: { hi: 'सुनना' }, lock: { hi: 'ताला लगाना' }
   };
   function forms(b) {
     var v = VERBS[b] || {};
@@ -348,8 +367,8 @@
       slot: 'place', slotIds: ['temple', 'park', 'garden', 'market', 'shop'], def: 'temple',
       model: { en: 'I went to {s} on Sunday.', hi: function (s) { return 'मैं रविवार को ' + s.hid + ' गई।'; } },
       next: { temple: 'wk2', _: 'wk3' } },
-    wk2: { topic: 'sunday', ask: { en: 'Did you pray there?', hi: 'क्या आपने वहाँ पूजा की?' }, tense: 'yesno', aux: 'did', verbs: ['pray'],
-      models: { yes: YES_DID_PRAY, no: NO_DID_PRAY }, next: { _: 'wk3' } },
+    wk2: { topic: 'sunday', ask: { en: 'Did you offer flowers there?', hi: 'क्या आपने वहाँ फूल चढ़ाए?' }, tense: 'yesno', aux: 'did', verbs: ['offer'],
+      models: { yes: { en: 'Yes, I did.', hi: 'हाँ, मैंने फूल चढ़ाए।' }, no: { en: 'No, I did not.', hi: 'नहीं, मैंने फूल नहीं चढ़ाए।' } }, next: { _: 'wk3' } },
     wk3: { topic: 'sunday', ask: { en: 'Who came to your house?', hi: 'आपके घर कौन आया?' }, tense: 'past', verbs: ['come'],
       slot: 'person', def: 'son',
       model: { en: 'My {s} came to my house.', hi: function (s) { return s.hid + ' मेरे घर ' + (s.g === 'm' ? 'आया' : 'आई') + '।'; } },
@@ -457,6 +476,67 @@
     we4: { topic: 'weather', ask: { en: 'Do you like the rain?', hi: 'क्या आपको बारिश पसंद है?' }, tense: 'yesno', aux: 'do', verbs: ['like'],
       models: { yes: YES, no: NO }, next: { _: 'END' } }
   };
+
+  // ===== ten more lessons =====
+  function Q(id, topic, en, hi, tense, verbs, slot, def, model, mhi, next, extra) {
+    var n = { id: id, topic: topic, ask: { en: en, hi: hi }, tense: tense, verbs: verbs, slot: slot, def: def, model: { en: model, hi: mhi }, next: { _: next } };
+    for (var k in extra || {}) n[k] = extra[k];
+    NODES[id] = n;
+  }
+  function YN(id, topic, en, hi, aux, verb, yesHi, noHi, next) {
+    var y = aux === 'do' ? 'Yes, I do.' : 'Yes, I did.', no = aux === 'do' ? 'No, I do not.' : 'No, I did not.';
+    NODES[id] = { id: id, topic: topic, ask: { en: en, hi: hi }, tense: 'yesno', aux: aux, verbs: [verb], models: { yes: { en: y, hi: yesHi }, no: { en: no, hi: noHi } }, next: { _: next } };
+  }
+  Q('gu1', 'guests', 'Who visited you this week?', 'इस हफ़्ते आपके घर कौन आया था?', 'past', ['visit', 'come'], 'person', 'sister', 'My {s} visited me.', function (x) { return x.hid + ' मुझसे मिलने ' + (x.g === 'm' ? 'आए' : 'आई') + '।'; }, 'gu2');
+  Q('gu2', 'guests', 'What did you serve to your guests?', 'आपने मेहमानों को क्या परोसा?', 'past', ['serve', 'give', 'make'], 'drink', 'tea', 'I served {s}.', function (x) { return 'मैंने ' + x.hid + ' परोसी।'; }, 'gu3');
+  YN('gu3', 'guests', 'Did they stay for dinner?', 'क्या वे रात के खाने तक रुके?', 'did', 'stay', 'हाँ, वे रुके।', 'नहीं, वे नहीं रुके।', 'gu4');
+  Q('gu4', 'guests', 'What will you cook when guests come again?', 'अगली बार मेहमान आएँगे तो आप क्या बनाएँगी?', 'future', ['cook', 'make'], 'dish', 'pulao', 'I will cook {s} for them.', function (x) { return 'मैं उनके लिए ' + x.hid + ' बनाऊँगी।'; }, 'END');
+
+  Q('ki1', 'kitchen', 'Which food do you like the most?', 'आपको सबसे ज़्यादा कौन सा खाना पसंद है?', 'present', ['like', 'love'], 'dish', 'khichdi', 'I like {s} the most.', function (x) { return 'मुझे ' + x.hid + ' सबसे ज़्यादा पसंद है।'; }, 'ki2');
+  Q('ki2', 'kitchen', 'Which vegetable did you cut today?', 'आज आपने कौन सी सब्ज़ी काटी?', 'past', ['use', 'cook', 'make'], 'food', 'onions', 'I used {s} today.', function (x) { return 'आज मैंने ' + x.hid + ' इस्तेमाल की।'; }, 'ki3');
+  YN('ki3', 'kitchen', 'Do you make pickle at home?', 'क्या आप घर पर अचार बनाती हैं?', 'do', 'make', 'हाँ, मैं बनाती हूँ।', 'नहीं, मैं नहीं बनाती।', 'ki4');
+  Q('ki4', 'kitchen', 'What sweet will you make next?', 'आप अगली बार कौन सी मिठाई बनाएँगी?', 'future', ['make', 'cook'], 'dish', 'kheer', 'I will make {s} next.', function (x) { return 'अगली बार मैं ' + x.hid + ' बनाऊँगी।'; }, 'END');
+
+  Q('cl1', 'clothes', 'What do you like to wear at home?', 'घर पर आपको क्या पहनना पसंद है?', 'present', ['like', 'wear'], 'cloth', 'salwar', 'I like to wear {s}.', function (x) { return 'मुझे ' + x.hid + ' पहनना पसंद है।'; }, 'cl2');
+  YN('cl2', 'clothes', 'Did you buy any clothes this month?', 'क्या आपने इस महीने कपड़े खरीदे?', 'did', 'buy', 'हाँ, मैंने खरीदे।', 'नहीं, मैंने नहीं खरीदे।', 'cl3');
+  Q('cl3', 'clothes', 'Who gave you a nice present?', 'आपको अच्छा तोहफ़ा किसने दिया?', 'past', ['give'], 'person', 'daughter', 'My {s} gave me a present.', function (x) { return x.hid + ' ने मुझे तोहफ़ा दिया।'; }, 'cl4');
+  Q('cl4', 'clothes', 'What will you wear to a wedding?', 'आप शादी में क्या पहनेंगी?', 'future', ['wear'], 'cloth', 'saree', 'I will wear {s} to the wedding.', function (x) { return 'मैं शादी में ' + x.hid + ' पहनूँगी।'; }, 'END');
+
+  Q('ga1', 'garden', 'Which plant do you have at home?', 'आपके घर में कौन सा पौधा है?', 'present', ['have', 'grow', 'keep'], 'plant', 'tulsi', 'I have {s} at home.', function (x) { return 'मेरे घर में ' + x.hid + ' है।'; }, 'ga2');
+  YN('ga2', 'garden', 'Did you water the plants today?', 'क्या आपने आज पौधों को पानी दिया?', 'did', 'water', 'हाँ, मैंने पानी दिया।', 'नहीं, मैंने पानी नहीं दिया।', 'ga3');
+  Q('ga3', 'garden', 'What will you grow next?', 'आप अगली बार क्या उगाएँगी?', 'future', ['grow'], 'plant', 'mint', 'I will grow {s}.', function (x) { return 'मैं ' + x.hid + ' उगाऊँगी।'; }, 'ga4');
+  YN('ga4', 'garden', 'Do you like flowers?', 'क्या आपको फूल पसंद हैं?', 'do', 'like', 'हाँ, मुझे पसंद हैं।', 'नहीं, मुझे पसंद नहीं हैं।', 'END');
+
+  Q('er1', 'errands', 'Where did you go this week?', 'इस हफ़्ते आप कहाँ गईं?', 'past', ['go'], 'place', 'bank', 'I went to {s} this week.', function (x) { return 'इस हफ़्ते मैं ' + x.hid + ' गई।'; }, 'er2');
+  YN('er2', 'errands', 'Did you pay any bill?', 'क्या आपने कोई बिल भरा?', 'did', 'pay', 'हाँ, मैंने बिल भरा।', 'नहीं, मैंने नहीं भरा।', 'er3');
+  Q('er3', 'errands', 'How will you go there next time?', 'अगली बार आप वहाँ कैसे जाएँगी?', 'future', ['go'], 'vehicle', 'bus', 'I will take the {s}.', function (x) { return 'मैं ' + x.hid + ' से जाऊँगी।'; }, 'er4');
+  Q('er4', 'errands', 'Who will you take with you?', 'आप अपने साथ किसे ले जाएँगी?', 'future', ['take'], 'person', 'husband', 'I will take my {s} with me.', function (x) { return 'मैं ' + x.hob + ' को साथ ले जाऊँगी।'; }, 'END');
+
+  Q('ni1', 'night', 'What time do you go to bed?', 'आप रात को कितने बजे सोती हैं?', 'present', ['go', 'sleep'], 'time', 'ten', 'I go to bed at {s}.', function (x) { return 'मैं ' + x.hid + ' बजे सोती हूँ।'; }, 'ni2');
+  Q('ni2', 'night', 'What do you drink before bed?', 'सोने से पहले आप क्या पीती हैं?', 'present', ['drink', 'have'], 'drink', 'milk', 'I drink {s} before bed.', function (x) { return 'सोने से पहले मैं ' + x.hid + ' पीती हूँ।'; }, 'ni3');
+  YN('ni3', 'night', 'Did you lock the door last night?', 'क्या आपने कल रात दरवाज़े पर ताला लगाया?', 'did', 'lock', 'हाँ, मैंने लगाया।', 'नहीं, मैंने नहीं लगाया।', 'ni4');
+  Q('ni4', 'night', 'What will you do first tomorrow morning?', 'कल सुबह आप सबसे पहले क्या करेंगी?', 'future', ['pray', 'clean', 'wash', 'cook', 'go'], 'chore', 'pray', 'I will {s} first.', function (x) { return x.hf; }, 'END');
+
+  Q('ch1', 'childhood', 'Which city did you live in as a child?', 'बचपन में आप किस शहर में रहती थीं?', 'past', ['live', 'stay'], 'city', 'jaipur', 'I lived in {s}.', function (x) { return 'मैं ' + x.hid + ' में रहती थी।'; }, 'ch2');
+  YN('ch2', 'childhood', 'Did you play games with your friends?', 'क्या आप सहेलियों के साथ खेलती थीं?', 'did', 'play', 'हाँ, मैं खेलती थी।', 'नहीं, मैं नहीं खेलती थी।', 'ch3');
+  Q('ch3', 'childhood', 'Who cooked for you when you were small?', 'जब आप छोटी थीं तो आपके लिए खाना कौन बनाता था?', 'past', ['cook', 'make'], 'person', 'mother', 'My {s} cooked for me.', function (x) { return x.hid + ' मेरे लिए खाना बनाती थीं।'; }, 'ch4');
+  Q('ch4', 'childhood', 'Which food did you love as a child?', 'बचपन में आपको कौन सा खाना बहुत पसंद था?', 'past', ['love', 'like', 'eat'], 'dish', 'kheer', 'I loved {s}.', function (x) { return 'मुझे ' + x.hid + ' बहुत पसंद थी।'; }, 'END');
+
+  Q('ho1', 'hobby', 'What do you enjoy in your free time?', 'खाली समय में आपको क्या अच्छा लगता है?', 'present', ['like', 'love'], 'hobby', 'music', 'I like {s}.', function (x) { return 'मुझे ' + x.hid + ' पसंद है।'; }, 'ho2');
+  YN('ho2', 'hobby', 'Do you sing at home?', 'क्या आप घर पर गाती हैं?', 'do', 'sing', 'हाँ, मैं गाती हूँ।', 'नहीं, मैं नहीं गाती।', 'ho3');
+  YN('ho3', 'hobby', 'Did you listen to music today?', 'क्या आपने आज संगीत सुना?', 'did', 'listen', 'हाँ, मैंने सुना।', 'नहीं, मैंने नहीं सुना।', 'ho4');
+  Q('ho4', 'hobby', 'What new thing will you learn?', 'आप कौन सी नई चीज़ सीखेंगी?', 'future', ['learn', 'study'], 'hobby', 'reading', 'I will learn {s}.', function (x) { return 'मैं ' + x.hid + ' सीखूँगी।'; }, 'END', { noRx: true });
+
+  Q('nb1', 'neighbour', 'Who did you greet today?', 'आज आपने किसको नमस्ते किया?', 'past', ['meet', 'see', 'call'], 'person', 'neighbour', 'I met my {s} today.', function (x) { return 'आज मैं ' + x.hob + ' से मिली।'; }, 'nb2');
+  YN('nb2', 'neighbour', 'Do you help your neighbours?', 'क्या आप पड़ोसियों की मदद करती हैं?', 'do', 'help', 'हाँ, मैं करती हूँ।', 'नहीं, मैं नहीं करती।', 'nb3');
+  Q('nb3', 'neighbour', 'What did they send to your house?', 'उन्होंने आपके घर क्या भेजा?', 'past', ['send', 'give'], 'dish', 'kheer', 'They sent {s}.', function (x) { return 'उन्होंने ' + x.hid + ' भेजी।'; }, 'nb4');
+  Q('nb4', 'neighbour', 'Where will you walk with your neighbour?', 'आप पड़ोसन के साथ कहाँ टहलने जाएँगी?', 'future', ['walk', 'go'], 'place', 'park', 'We will walk to {s}.', function (x) { return 'हम ' + x.hid + ' तक टहलेंगे।'; }, 'END');
+
+  YN('en1', 'english', 'Did you practise English yesterday?', 'क्या आपने कल अंग्रेज़ी का अभ्यास किया?', 'did', 'study', 'हाँ, मैंने किया।', 'नहीं, मैंने नहीं किया।', 'en2');
+  Q('en2', 'english', 'Who do you want to speak English with?', 'आप किसके साथ अंग्रेज़ी बोलना चाहती हैं?', 'present', ['want', 'speak', 'talk'], 'person', 'grandson', 'I want to speak with my {s}.', function (x) { return 'मैं ' + x.hob + ' के साथ बोलना चाहती हूँ।'; }, 'en3');
+  YN('en3', 'english', 'Do you watch English shows?', 'क्या आप अंग्रेज़ी के कार्यक्रम देखती हैं?', 'do', 'watch', 'हाँ, मैं देखती हूँ।', 'नहीं, मैं नहीं देखती।', 'en4');
+  Q('en4', 'english', 'When will you practise tomorrow?', 'आप कल कितने बजे अभ्यास करेंगी?', 'future', ['study', 'speak', 'learn'], 'time', 'eight', 'I will practise at {s}.', function (x) { return 'मैं ' + x.hid + ' बजे अभ्यास करूँगी।'; }, 'END');
+
   Object.keys(NODES).forEach(function (id) { NODES[id].id = id; });
 
   // we3r's default dish
@@ -472,7 +552,17 @@
     { id: 'festival', icon: '🪔', start: 'fe1', titleEn: 'Festivals',      titleHi: 'त्योहार',      introEn: 'Let’s talk about festivals.' },
     { id: 'phone',    icon: '📞', start: 'ph1', titleEn: 'Phone calls',    titleHi: 'फ़ोन पर बात',  introEn: 'Let’s talk about phone calls.' },
     { id: 'travel',   icon: '🚌', start: 'tr1', titleEn: 'Travel',         titleHi: 'सफ़र',          introEn: 'Let’s talk about travel.' },
-    { id: 'weather',  icon: '⛅', start: 'we1', titleEn: 'The weather',    titleHi: 'मौसम',         introEn: 'Let’s talk about the weather.' }
+    { id: 'weather',  icon: '⛅', start: 'we1', titleEn: 'The weather',    titleHi: 'मौसम',         introEn: 'Let’s talk about the weather.' },
+    { id: 'guests',    icon: '🫖', start: 'gu1', titleEn: 'Guests at home',  titleHi: 'घर में मेहमान',  introEn: 'Let’s talk about your guests.' },
+    { id: 'kitchen',   icon: '🍲', start: 'ki1', titleEn: 'In the kitchen',  titleHi: 'रसोई में',        introEn: 'Let’s talk about your kitchen.' },
+    { id: 'clothes',   icon: '🥻', start: 'cl1', titleEn: 'Clothes',         titleHi: 'कपड़े',           introEn: 'Let’s talk about clothes.' },
+    { id: 'garden',    icon: '🪴', start: 'ga1', titleEn: 'My plants',       titleHi: 'मेरे पौधे',       introEn: 'Let’s talk about your plants.' },
+    { id: 'errands',   icon: '🏦', start: 'er1', titleEn: 'Going out',       titleHi: 'बाहर के काम',     introEn: 'Let’s talk about going out.' },
+    { id: 'night',     icon: '🌙', start: 'ni1', titleEn: 'Bedtime',         titleHi: 'सोने का समय',    introEn: 'Let’s talk about bedtime.' },
+    { id: 'childhood', icon: '🪁', start: 'ch1', titleEn: 'My childhood',    titleHi: 'मेरा बचपन',      introEn: 'Let’s talk about your childhood.' },
+    { id: 'hobby',     icon: '🎵', start: 'ho1', titleEn: 'Free time',       titleHi: 'खाली समय',       introEn: 'Let’s talk about your free time.' },
+    { id: 'neighbour', icon: '🏘️', start: 'nb1', titleEn: 'Neighbours',      titleHi: 'पड़ोसी',          introEn: 'Let’s talk about your neighbours.' },
+    { id: 'english',   icon: '📚', start: 'en1', titleEn: 'Learning English', titleHi: 'अंग्रेज़ी सीखना', introEn: 'Let’s talk about learning English.' }
   ];
 
   // Short tutor lines. Hindi stays on screen only (no Hindi audio in v1).
@@ -488,6 +578,7 @@
     ui_rule:     'Here is the rule. Listen to the example.',
     ui_takeaway: 'Well done. Here is one phrase to take with you.',
     ui_bridge:   'Let’s talk about something else.',
+    ui_read:     'Good try. Read this sentence, and then say it.',
     ui_bye:      'Thank you for talking with me. See you soon.',
     r_1: 'Oh, nice!', r_2: 'That sounds lovely.', r_3: 'Very good!', r_4: 'I see. Good.'
   };
@@ -506,6 +597,8 @@
     festival: { en: '{s}! A beautiful festival.',     hi: function (s) { return s.hid + '! कितना सुंदर त्योहार।'; } },
     cloth:    { en: '{s}. You will look lovely.',     hi: function (s) { return s.hid + '। आप सुंदर लगेंगी।'; } },
     vehicle:  { en: 'By {s}. I see.',                 hi: function (s) { return s.hid + ' से। अच्छा।'; } },
+    hobby:    { en: '{s}. That is a lovely hobby.',   hi: function (s) { return s.hid + '। अच्छा शौक है।'; } },
+    plant:    { en: '{s}. How nice and green!',        hi: function (s) { return s.hid + '। कितना हरा-भरा!'; } },
     city:     { en: '{s}! What a nice place.',        hi: function (s) { return s.hid + '! कितनी अच्छी जगह।'; } }
   };
   function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }

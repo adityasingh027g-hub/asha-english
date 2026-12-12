@@ -162,6 +162,17 @@
     return base('correct', ctx, { pol: pol, target: tgt, tutorEn: 'That’s right — nothing to fix. Well done!', tutorHi: PRAISE_HI.yesno });
   }
 
+  // Her own sentence with just the verb put right. null when a safe one-word change is not possible.
+  function ownFix(node, ctx, F) {
+    var s = ctx.en, from = '(?:' + [F.base, F.s, F.ing, F.base + 'ed', F.past].join('|') + ')';
+    var want = node.tense === 'past' ? F.past : node.tense === 'future' ? 'will ' + F.base : node.third ? F.s : F.base;
+    var re = node.tense === 'future' ? new RegExp('\\b(?:(?:am|is|are) |will |shall )?' + from + '\\b') : new RegExp('\\b(?:(?:am|is|are) )?' + from + '\\b');
+    var out = s.replace(re, want);
+    if (out === s || out.split(' ').length < 3 || out.split(' ').length > 14) return null;
+    out = out.replace(/\bi\b/g, 'I');
+    return { text: out.charAt(0).toUpperCase() + out.slice(1) + '.', hi: '', clip: null };
+  }
+
   // ---- everything else ----
   function analyze(node, raw) {
     var text = String(raw == null ? '' : raw).trim();
@@ -191,6 +202,8 @@
     if (g.res === 'wrong') {
       var F = g.verb;
       var lead = t === 'past' ? 'say ‘' + F.past + '’' : t === 'future' ? 'say ‘will ' + F.base + '’' : 'say ‘' + (node.third ? F.s : F.base) + '’';
+      var own = slot ? null : ownFix(node, ctx, F);
+      if (own) { tgt = own; note = ''; }
       return base('fix', ctx, { slot: slot, target: tgt, noteEn: note, tutorEn: 'Nice try! One small change: ' + lead + '.', tutorHi: tenseLine(node, F) });
     }
     if (slot) {
