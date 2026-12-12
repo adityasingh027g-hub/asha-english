@@ -154,3 +154,6 @@ mark { background: #F6D88A; color: var(--ink); border-radius: 8px; padding: 0 6p
 .award-ico { font-size: 72px; line-height: 1.1; display: block; }
 .award-en { font-size: 22px; font-weight: 700; margin: 6px 0 2px; }
 .award-hi { font-size: 19px; margin: 0; }
+
+.talkbar { flex-wrap: wrap; }
+#btn-hands { margin-left: auto; }

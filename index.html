@@ -46,12 +46,12 @@
   <p id="offline-note" class="offline-note" role="status" aria-live="polite"></p>
 
   <div class="privacy">
-    <p><b>Your answers are not saved.</b> Only which lessons you finished (and so your medals) is kept on this phone. Your browser may send your voice online to turn it into text. You can always type instead.</p>
+    <p><b>Your answers are not saved.</b> Only which lessons you finished (and so your medals) is kept on this phone. In a conversation the microphone opens by itself after Asha speaks. Tap Pause to stop it. Your browser may send your voice online to turn it into text. You can always type instead.</p>
     <p class="hi">आपके जवाब सेव नहीं होते। सिर्फ़ पूरे किए पाठ इस फ़ोन पर याद रखे जाते हैं। आपका ब्राउज़र आवाज़ को टेक्स्ट में बदलने के लिए इंटरनेट पर भेज सकता है। आप लिख भी सकती हैं।</p>
   </div>
   <details class="about">
     <summary>How this works · यह कैसे काम करता है</summary>
-    <p>This is <b>guided practice</b>, not a free chat. Asha knows twenty topics and listens for words she knows (food, people, places). Her next question depends on what you say. If she does not understand, she tells you and shows a clearly marked example.</p>
+    <p>This is <b>guided practice</b>, not a free chat. Asha knows twenty topics and listens for words she knows (food, people, places). Her next question depends on what you say. She says “That’s right” only for sentences she has checked; for anything else she shows a good way to say it. If she does not understand, she tells you and shows a clearly marked example.</p>
     <p class="hi">यह निर्देशित अभ्यास है, खुली बातचीत नहीं। आशा बीस विषय जानती है और आपके जवाब के शब्द सुनकर अगला सवाल चुनती है। अगर वह नहीं समझी, तो बता देगी।</p>
   </details>
 </section>
@@ -61,6 +61,7 @@
   <div class="talkbar">
     <button id="btn-end" class="back">✕ Finish · ख़त्म</button>
     <span id="topic-name" class="topic-name"></span>
+    <button id="btn-hands" class="back" aria-pressed="false">⏸ Pause · रुकिए</button>
   </div>
 
   <div class="asha-zone">
@@ -111,6 +112,7 @@
   <div id="stage-confirm" class="panel" hidden>
     <label for="answer-text" class="field-label">Did I hear you right? Change it if needed.<span class="hi"> क्या मैंने सही सुना? ज़रूरत हो तो बदलिए।</span></label>
     <textarea id="answer-text" rows="2" autocomplete="off" spellcheck="false"></textarea>
+    <p id="confirm-wait" class="status" role="status" aria-live="polite"></p>
     <button id="btn-check" class="primary big">✓ Yes, check · हाँ, देखिए</button>
     <button id="btn-redo" class="ghost">↻ Speak again · फिर बोलिए</button>
   </div>
