@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'">
+<meta name="theme-color" content="#2D6A4F">
+<meta name="robots" content="noindex, nofollow">
+<title>Everyday English</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- HOME -->
+<section id="screen-home" class="screen">
+  <p class="wordmark">Everyday English</p>
+
+  <div class="hero">
+    <span class="avatar xl" data-avatar></span>
+    <h1>Namaste! I’m Asha.</h1>
+    <p class="hi hero-hi">नमस्ते! मैं आशा हूँ, आपकी अंग्रेज़ी दीदी।</p>
+    <button id="btn-talk" class="cta"><span class="cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></span><span class="cta-text"><b>Talk with Asha</b><small>आशा से बात करें</small></span></button>
+    <button id="btn-hello" class="ghost light">▶ Hear hello · नमस्ते सुनिए</button>
+    <p id="audio-note-home" class="audio-note light" role="status" aria-live="polite"></p>
+  </div>
+
+  <h2 class="section-title">Or choose a topic <span class="hi">या विषय चुनिए</span></h2>
+  <div id="topics" class="topics"></div>
+
+  <p id="offline-note" class="offline-note" role="status" aria-live="polite"></p>
+
+  <div class="privacy">
+    <p><b>Nothing is saved.</b> Your browser may send your voice online to turn it into text. You can always type instead.</p>
+    <p class="hi">कुछ भी सेव नहीं होता। आपका ब्राउज़र आवाज़ को टेक्स्ट में बदलने के लिए इंटरनेट पर भेज सकता है। आप लिख भी सकती हैं।</p>
+  </div>
+  <details class="about">
+    <summary>How this works · यह कैसे काम करता है</summary>
+    <p>This is <b>guided practice</b>, not a free chat. Asha knows ten topics and listens for words she knows (food, people, places). Her next question depends on what you say. If she does not understand, she tells you and shows a clearly marked example.</p>
+    <p class="hi">यह निर्देशित अभ्यास है, खुली बातचीत नहीं। आशा दस विषय जानती है और आपके जवाब के शब्द सुनकर अगला सवाल चुनती है। अगर वह नहीं समझी, तो बता देगी।</p>
+  </details>
+</section>
+
+<!-- TALK -->
+<section id="screen-talk" class="screen" hidden>
+  <div class="talkbar">
+    <button id="btn-end" class="back">✕ Finish · ख़त्म</button>
+    <span id="topic-name" class="topic-name"></span>
+  </div>
+
+  <div class="asha-zone">
+    <span class="avatar lg" data-avatar></span>
+    <div class="bubble">
+      <p id="b-react" class="b-react"></p>
+      <p id="b-en" class="b-en"></p>
+      <p id="b-hi" class="hi b-hi"></p>
+      <p id="b-note" class="note"></p>
+      <button id="btn-hear" class="hear">🔊 Hear again · फिर सुनिए</button>
+    </div>
+  </div>
+  <p id="audio-note" class="audio-note" role="status" aria-live="polite"></p>
+
+  <!-- Stage 1: Asha asks, she answers -->
+  <div id="stage-ask" class="panel">
+    <button id="btn-mic" class="mic" aria-pressed="false">
+      <span class="mic-disc" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></span>
+      <span id="mic-label" class="mic-label">Tap to speak · बोलने के लिए दबाइए</span>
+    </button>
+    <p id="mic-status" class="status" role="status" aria-live="polite"></p>
+
+    <div class="lang" role="group" aria-label="Language you will speak · आप किस भाषा में बोलेंगी">
+      <button class="seg" data-lang="en-IN" aria-pressed="true">English</button>
+      <button class="seg" data-lang="hi-IN" aria-pressed="false">हिंदी</button>
+    </div>
+
+    <button id="btn-type" class="link">⌨ Type instead · लिखकर बताइए</button>
+    <div id="type-box" hidden>
+      <label for="typed" class="field-label">Type your answer · अपना जवाब लिखिए</label>
+      <textarea id="typed" rows="2" autocomplete="off" autocapitalize="sentences" spellcheck="false"></textarea>
+      <button id="btn-typed-go" class="primary">Done · हो गया</button>
+    </div>
+
+    <button id="btn-rule" class="soft">💡 Show me the rule · नियम देखिए</button>
+    <div id="rule-card" class="card rule" hidden>
+      <p id="rule-title" class="rule-title"></p>
+      <p id="rule-title-hi" class="hi"></p>
+      <p id="rule-change" class="rule-change"></p>
+      <p id="rule-change-hi" class="hi"></p>
+      <p id="rule-example" class="rule-example"></p>
+      <p id="rule-example-hi" class="hi"></p>
+      <button id="btn-hear-rule" class="ghost">▶ Hear the example · उदाहरण सुनिए</button>
+    </div>
+  </div>
+
+  <!-- Stage 2: check what she said -->
+  <div id="stage-confirm" class="panel" hidden>
+    <label for="answer-text" class="field-label">Did I hear you right? Change it if needed.<span class="hi"> क्या मैंने सही सुना? ज़रूरत हो तो बदलिए।</span></label>
+    <textarea id="answer-text" rows="2" autocomplete="off" spellcheck="false"></textarea>
+    <button id="btn-check" class="primary big">✓ Yes, check · हाँ, देखिए</button>
+    <button id="btn-redo" class="ghost">↻ Speak again · फिर बोलिए</button>
+  </div>
+
+  <!-- Stage 3: Asha helps, she says it back -->
+  <div id="stage-fb" class="panel" hidden>
+    <p id="heard" class="heard"></p>
+    <div class="card target">
+      <p id="target-label" class="target-label"></p>
+      <p id="target-en" class="target-en"></p>
+      <p id="target-hi" class="hi target-hi"></p>
+      <button id="btn-hear-target" class="ghost">▶ Hear it · सुनिए</button>
+    </div>
+
+    <div id="repeat-area">
+      <button id="btn-say" class="mic small" aria-pressed="false">
+        <span class="mic-disc" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></span>
+        <span id="say-label" class="mic-label">Now you say it · अब आप बोलिए</span>
+      </button>
+      <p id="say-status" class="status" role="status" aria-live="polite"></p>
+      <button id="btn-say-type" class="link">⌨ Type it instead · लिखकर बताइए</button>
+      <div id="say-type-box" hidden>
+        <label for="repeat-text" class="field-label">Type it · लिखिए</label>
+        <textarea id="repeat-text" rows="2" autocomplete="off" spellcheck="false"></textarea>
+        <button id="btn-repeat-check" class="primary">Done · हो गया</button>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button id="btn-next" class="primary big" hidden>Continue · आगे</button>
+      <button id="btn-retry" class="ghost" hidden>↻ Try my own answer again · अपना जवाब फिर से</button>
+      <button id="btn-skip" class="link" hidden>Skip this one · छोड़िए</button>
+    </div>
+  </div>
+</section>
+
+<!-- END OF TOPIC -->
+<section id="screen-end" class="screen" hidden>
+  <div class="end-hero">
+    <span class="avatar xl" data-avatar></span>
+    <h2>Well done! <span class="hi">बहुत अच्छा!</span></h2>
+  </div>
+  <div class="card takeaway">
+    <p class="take-label">A phrase to take with you · आज का एक वाक्य</p>
+    <p id="take-en" class="take-en"></p>
+    <p id="take-hi" class="hi take-hi"></p>
+    <button id="btn-replay" class="cta small"><span class="cta-ico" aria-hidden="true">🔊</span><span class="cta-text"><b>Hear it again</b><small>फिर सुनिए</small></span></button>
+  </div>
+  <p id="audio-note-end" class="audio-note" role="status" aria-live="polite"></p>
+  <button id="btn-more" class="primary big">Keep talking · बात जारी रखें</button>
+  <button id="btn-done" class="ghost">I’m done for today · आज के लिए बस</button>
+</section>
+
+<script src="content.js"></script>
+<script src="engine.js"></script>
+<script src="audio/manifest.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

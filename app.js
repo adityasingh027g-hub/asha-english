@@ -1,0 +1,344 @@
+/* Everyday English — UI. Never stores answers or recordings (no localStorage or cookies). Only the app's own files are cached for offline use. */
+(function () {
+  'use strict';
+  var C = window.EE_CONTENT, E = window.EE_ENGINE, CLIPS = window.EE_AUDIO || {};
+  var $ = function (id) { return document.getElementById(id); };
+  var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+
+  // ---------- Asha (original illustration; her mouth moves while her audio plays) ----------
+  var ASHA_SVG = '<svg viewBox="0 0 100 100" role="img" aria-label="Asha, your English tutor">' +
+    '<circle cx="50" cy="50" r="50" fill="#FFE9B8"/>' +
+    '<path d="M10 100C12 76 30 68 50 68S88 76 90 100Z" fill="#0B5D2A"/>' +
+    '<path d="M50 68C62 72 76 82 82 100H66C64 88 58 78 50 73Z" fill="#E08A1E"/>' +
+    '<rect x="43" y="58" width="14" height="14" rx="6" fill="#D39870"/>' +
+    '<circle cx="50" cy="15" r="9" fill="#2A1A12"/>' +
+    '<ellipse cx="50" cy="40" rx="22" ry="25" fill="#2A1A12"/>' +
+    '<ellipse cx="50" cy="45" rx="18" ry="21" fill="#E8B48A"/>' +
+    '<path d="M31 41C31 22 69 22 69 41C62 30 38 30 31 41Z" fill="#2A1A12"/>' +
+    '<circle cx="50" cy="33" r="1.9" fill="#C62828"/>' +
+    '<ellipse cx="42" cy="45" rx="2.2" ry="2.6" fill="#2A1A12"/><ellipse cx="58" cy="45" rx="2.2" ry="2.6" fill="#2A1A12"/>' +
+    '<path d="M38 40Q42 38 46 40M54 40Q58 38 62 40" stroke="#2A1A12" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
+    '<path d="M43 54Q50 61 57 54" stroke="#8A2B2B" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+    '<ellipse class="mouth" cx="50" cy="57" rx="5.5" ry="4" fill="#7A1F1F"/></svg>';
+  each(document.querySelectorAll('[data-avatar]'), function (el) { el.innerHTML = ASHA_SVG; });
+  function setSpeaking(on) { each(document.querySelectorAll('.avatar'), function (el) { el.classList.toggle('speaking', on); }); }
+
+  // ---------- audio: pre-rendered clips only. Never falls back to another voice. ----------
+  var Player = (function () {
+    var current = null, token = 0;
+    var el = new Audio();                        // one element for every clip: iPhones only let an already-used player play
+    var log = window.__eeAudioLog = [];           // test hook: which clips actually started/ended
+    function stop() {
+      token++;
+      if (current) { var done = current; current = null; el.pause(); done({ ok: false, reason: 'stopped' }); }
+      setSpeaking(false);
+    }
+    function one(id) {
+      return new Promise(function (resolve) {
+        var clip = CLIPS[id];
+        if (!clip) { resolve({ ok: false, reason: 'missing', id: id }); return; }
+        var entry = { id: id, src: clip.file, started: false, ended: false };
+        var settled = false;
+        function finish(r) {
+          if (settled) return;
+          settled = true; if (current === finish) current = null;
+          el.onplaying = el.onended = el.onerror = null; setSpeaking(false); r.id = id; resolve(r);
+        }
+        log.push(entry); current = finish;
+        el.onplaying = function () { entry.started = true; entry.duration = el.duration; setSpeaking(true); };
+        el.onended = function () { entry.ended = true; finish({ ok: true }); };
+        el.onerror = function () { finish({ ok: false, reason: 'error' }); };
+        el.src = clip.file;
+        var p = el.play();
+        if (p && p.catch) p.catch(function () { finish({ ok: false, reason: 'blocked' }); });
+      });
+    }
+    function problemText(r, id) {
+      if (r.reason === 'missing') return 'No recorded audio for this line yet (' + id + '). The words are shown on screen. · इस पंक्ति की आवाज़ अभी उपलब्ध नहीं है।';
+      if (r.reason === 'blocked') return 'Your browser blocked the sound. Tap “Hear again”. · “फिर सुनिए” दबाइए।';
+      return 'This sound could not be played. · आवाज़ नहीं चल पाई।';
+    }
+    // Plays clip ids in order; stops at the first problem and says so.
+    function sequence(ids, noteEl) {
+      stop(); var mine = token, results = [];
+      if (noteEl) noteEl.textContent = '';
+      return (async function () {
+        for (var i = 0; i < ids.length; i++) {
+          if (mine !== token) return results;
+          var r = await one(ids[i]); results.push(r);
+          if (!r.ok) { if (noteEl && mine === token) noteEl.textContent = problemText(r, ids[i]); return results; }
+          if (i < ids.length - 1) await sleep(280);
+        }
+        return results;
+      })();
+    }
+    return { sequence: sequence, stop: stop };
+  })();
+
+  // ---------- speech recognition (browser feature; may send audio to the browser maker's servers) ----------
+  var Speech = (function () {
+    var rec = null;
+    function ctor() { return window.SpeechRecognition || window.webkitSpeechRecognition || null; }
+    function listen(lang) {
+      return new Promise(function (resolve) {
+        var SR = ctor(); if (!SR) { resolve({ ok: false, error: 'unsupported' }); return; }
+        var r, got = null, done = false;
+        function finish(x) { if (!done) { done = true; rec = null; resolve(x); } }
+        try { r = new SR(); } catch (e) { finish({ ok: false, error: 'unsupported' }); return; }
+        r.lang = lang; r.interimResults = false; r.maxAlternatives = 1; r.continuous = false;
+        r.onresult = function (ev) {
+          var res = ev.results[ev.results.length - 1], alt = res && res[0];
+          if (alt) got = { text: String(alt.transcript || '').trim(), confidence: alt.confidence };
+        };
+        r.onerror = function (ev) { finish({ ok: false, error: (ev && ev.error) || 'error' }); };
+        r.onend = function () { finish(got ? { ok: true, text: got.text, confidence: got.confidence } : { ok: false, error: 'no-speech' }); };
+        rec = r;
+        try { r.start(); } catch (e) { finish({ ok: false, error: 'error' }); }
+      });
+    }
+    function stop() { if (rec) { try { rec.stop(); } catch (e) { /* already stopped */ } } }
+    return { listen: listen, stop: stop };
+  })();
+
+  // Unclear speech is never treated as a grammar mistake: she is just asked to say it again.
+  var MSG = {
+    unclear: ['I could not hear that clearly. Please say it again.', 'मुझे साफ़ सुनाई नहीं दिया। कृपया दोबारा बोलिए।'],
+    denied:  ['The microphone is blocked. Type your answer instead, or allow the microphone in your browser settings.', 'माइक्रोफ़ोन बंद है। लिखकर जवाब दीजिए, या ब्राउज़र की सेटिंग में माइक्रोफ़ोन की अनुमति दीजिए।'],
+    nomic:   ['No microphone was found. You can type your answer.', 'माइक्रोफ़ोन नहीं मिला। आप लिख सकती हैं।'],
+    network: ['Speech recognition could not connect to the internet. You can type your answer.', 'इंटरनेट नहीं मिला। आप लिख सकती हैं।'],
+    unsupported: ['This browser cannot listen. Please type your answer (Chrome usually works).', 'यह ब्राउज़र सुन नहीं सकता। कृपया लिखिए (Chrome में अक्सर चलता है)।'],
+    other:   ['The microphone did not work. Please try again, or type your answer.', 'माइक्रोफ़ोन काम नहीं किया। फिर कोशिश कीजिए या लिखिए।']
+  };
+  function classify(r) {
+    if (r.ok) {
+      if (!r.text) return 'unclear';
+      if (r.confidence > 0 && r.confidence < 0.35) return 'unclear';
+      return 'text';
+    }
+    switch (r.error) {
+      case 'no-speech': case 'aborted': return 'unclear';
+      case 'not-allowed': case 'service-not-allowed': return 'denied';
+      case 'audio-capture': return 'nomic';
+      case 'network': return 'network';
+      case 'unsupported': return 'unsupported';
+      default: return 'other';
+    }
+  }
+  function say(el, key) { el.textContent = MSG[key][0] + '  ' + MSG[key][1]; el.className = 'status' + (key === 'unclear' ? '' : ' err'); }
+  function plain(el, text) { el.textContent = text; el.className = 'status'; }
+
+  // ---------- state ----------
+  var S = { topic: null, node: null, carry: null, lang: 'en-IN', result: null, listening: false, firstFix: null, lastTarget: null, recent: [], hear: [] };
+  var screens = ['home', 'talk', 'end'];
+  function show(name) {
+    screens.forEach(function (n) { $('screen-' + n).hidden = n !== name; });
+    window.scrollTo(0, 0);
+  }
+  function stage(name) {
+    ['ask', 'confirm', 'fb'].forEach(function (n) { $('stage-' + n).hidden = n !== name; });
+  }
+  function bubble(en, hi, note, hearIds) {
+    $('b-react').textContent = ''; $('b-en').textContent = en; $('b-hi').textContent = hi || ''; $('b-note').textContent = note || '';
+    S.hear = hearIds || [];
+    $('btn-hear').hidden = !S.hear.length;
+  }
+
+  // ---------- home ----------
+  function buildTopics() {
+    var box = $('topics');
+    C.TOPICS.forEach(function (t) {
+      var b = document.createElement('button'); b.className = 'topic'; b.type = 'button';
+      var ico = document.createElement('span'); ico.className = 'topic-ico'; ico.setAttribute('aria-hidden', 'true'); ico.textContent = t.icon;
+      var tx = document.createElement('span'); tx.className = 'topic-text';
+      var b1 = document.createElement('b'); b1.textContent = t.titleEn;
+      var s1 = document.createElement('span'); s1.textContent = t.titleHi;
+      tx.appendChild(b1); tx.appendChild(s1);
+      var go = document.createElement('span'); go.className = 'topic-go'; go.setAttribute('aria-hidden', 'true'); go.textContent = '›';
+      b.appendChild(ico); b.appendChild(tx); b.appendChild(go);
+      b.addEventListener('click', function () { startTopic(t.id, false); });
+      box.appendChild(b);
+    });
+  }
+  function randomTopic() {
+    var pool = C.TOPICS.filter(function (t) { return S.recent.indexOf(t.id) < 0; });
+    if (!pool.length) pool = C.TOPICS;
+    return pool[Math.floor(Math.random() * pool.length)].id;
+  }
+
+  // ---------- conversation ----------
+  function startTopic(id, bridge) {
+    var t = C.topic(id);
+    S.topic = t; S.carry = null; S.firstFix = null; S.lastTarget = null;
+    S.recent.push(id); if (S.recent.length > 3) S.recent.shift();
+    show('talk');
+    ask(C.NODES[t.start], [bridge ? 'ui_bridge' : null, 't_' + t.id]);
+  }
+
+  function ask(node, leadClips, rx) {
+    S.node = node; S.result = null;
+    var a = C.askOf(node, S.carry);
+    $('topic-name').textContent = S.topic.icon + ' ' + S.topic.titleEn + ' · ' + S.topic.titleHi;
+    bubble(a.en, a.hi, '', [a.clip]);
+    if (rx) $('b-react').textContent = rx.text + (rx.hi ? '  ·  ' + rx.hi : '');
+    $('typed').value = ''; $('answer-text').value = ''; $('repeat-text').value = '';
+    $('type-box').hidden = true; $('btn-type').hidden = false; $('say-type-box').hidden = true;
+    $('rule-card').hidden = true; $('btn-rule').hidden = false;
+    plain($('mic-status'), ''); plain($('say-status'), '');
+    $('audio-note').textContent = '';
+    stage('ask');
+    window.scrollTo(0, 0);
+    Player.sequence((leadClips || []).filter(Boolean).concat([a.clip]), $('audio-note'));
+  }
+
+  // The rule, shown only when she asks for it.
+  function showRule() {
+    var r = C.ruleOf(S.node);
+    $('rule-title').textContent = r.titleEn; $('rule-title-hi').textContent = r.titleHi;
+    $('rule-change').textContent = r.change; $('rule-change-hi').textContent = r.changeHi;
+    var ex = $('rule-example'); ex.textContent = '';
+    var text = r.example.text, i = text.toLowerCase().indexOf(r.key.toLowerCase());
+    if (i < 0) ex.textContent = text;
+    else {
+      ex.appendChild(document.createTextNode(text.slice(0, i)));
+      var m = document.createElement('mark'); m.textContent = text.slice(i, i + r.key.length); ex.appendChild(m);
+      ex.appendChild(document.createTextNode(text.slice(i + r.key.length)));
+    }
+    $('rule-example-hi').textContent = r.example.hi;
+    S.ruleClip = r.example.clip;
+    $('rule-card').hidden = false; $('btn-rule').hidden = true;
+    $('rule-card').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    Player.sequence(['ui_rule', r.example.clip], $('audio-note'));
+  }
+
+  async function micInto(lang, btn, labelEl, idleLabel, statusEl, textEl, onText) {
+    if (S.listening) { Speech.stop(); return; }
+    Player.stop();                                    // keep Asha's voice out of the microphone
+    S.listening = true; btn.classList.add('listening'); btn.setAttribute('aria-pressed', 'true');
+    labelEl.textContent = 'Listening… tap to stop · सुन रही हूँ';
+    plain(statusEl, 'Speak now · अब बोलिए');
+    var r = await Speech.listen(lang);
+    S.listening = false; btn.classList.remove('listening'); btn.setAttribute('aria-pressed', 'false'); labelEl.textContent = idleLabel;
+    var k = classify(r);
+    if (k === 'text') { plain(statusEl, ''); textEl.value = r.text; onText(r.text); }
+    else { say(statusEl, k); if (k === 'unclear') Player.sequence(['ui_again'], $('audio-note')); }
+  }
+
+  function checkAnswer(text) {
+    text = (text || '').trim();
+    if (!text) { plain($('mic-status'), 'Please speak or type your answer first. · पहले बोलिए या लिखिए।'); return; }
+    Speech.stop();
+    showFeedback(E.analyze(S.node, text));
+  }
+
+  var LABEL = { fix: 'Say it like this', fragment: 'Say it like this', hindi: 'In English', correct: 'A model sentence', unsure: 'Example only — not your answer' };
+  var LEAD = { fix: 'ui_listen', fragment: 'ui_listen', hindi: 'ui_english', unsure: 'ui_unsure', correct: 'ui_great' };
+
+  function showFeedback(res) {
+    S.result = res; S.attempted = false;
+    var t = res.target; S.lastTarget = t;
+    bubble(res.tutorEn, res.tutorHi, res.noteEn, [LEAD[res.status], t.clip]);
+    $('heard').textContent = 'You said · आपने कहा: “' + res.heard + '”';
+    $('target-label').textContent = LABEL[res.status]; $('target-label').classList.toggle('example', res.status === 'unsure');
+    $('target-en').textContent = t.text; $('target-hi').textContent = t.hi;
+    $('repeat-text').value = ''; plain($('say-status'), ''); $('say-type-box').hidden = true; $('btn-say-type').hidden = false;
+    $('audio-note').textContent = '';
+    var needsRepeat = res.status !== 'correct';
+    $('repeat-area').hidden = !needsRepeat;
+    $('btn-retry').hidden = res.status !== 'unsure';
+    $('btn-skip').hidden = !needsRepeat;
+    $('btn-next').hidden = needsRepeat;               // a correct answer has nothing to repeat
+    if (needsRepeat && res.status !== 'unsure' && !S.firstFix) S.firstFix = t;
+    stage('fb');
+    window.scrollTo(0, 0);
+    var seq = [LEAD[res.status]];
+    if (needsRepeat) seq.push(t.clip, 'ui_now_you');
+    Player.sequence(seq, $('audio-note'));
+  }
+
+  function checkRepeat(text) {
+    text = (text || '').trim();
+    if (!text) { plain($('say-status'), 'Please say it or type it first. · पहले बोलिए या लिखिए।'); return; }
+    Speech.stop();
+    var out = E.checkRepeat(S.node, text), tgt = S.result.target;
+    S.attempted = true;
+    if (out.ok) { plain($('say-status'), 'Very good! · बहुत अच्छा!'); Player.sequence(['ui_great'], $('audio-note')); }
+    else if (out.reason === 'hindi') { plain($('say-status'), 'Please try it in English, as you heard. · अंग्रेज़ी में बोलने की कोशिश कीजिए।'); Player.sequence(['ui_once_more', tgt.clip], $('audio-note')); }
+    else { plain($('say-status'), 'Almost! Listen once more, then try again — or continue. · लगभग! एक बार और सुनिए।'); Player.sequence(['ui_once_more', tgt.clip], $('audio-note')); }
+    $('btn-next').hidden = false; $('btn-skip').hidden = true;   // never block her: she can go on after one try
+  }
+
+  // Her next question depends on what she said.
+  function next() {
+    Player.stop();
+    var id = E.nextNodeId(S.node, S.result);
+    if (S.result.slot) S.carry = S.result.slot;
+    if (id === 'END') { endTopic(); return; }
+    // Asha answers the exact word she heard ("Oh, apples! Nice."); otherwise a general friendly reply.
+    var rx = S.result.slot && !S.node.noRx ? C.reactionFor(S.result.slot) : null;
+    var lead = rx ? rx.clip : C.REACTIONS[Math.floor(Math.random() * C.REACTIONS.length)];
+    ask(C.NODES[id], [lead], rx);
+  }
+
+  function endTopic() {
+    var t = S.firstFix || S.lastTarget;
+    S.takeaway = t;
+    $('take-en').textContent = t.text; $('take-hi').textContent = t.hi;
+    show('end');
+    $('audio-note-end').textContent = '';
+    Player.sequence(['ui_takeaway', t.clip], $('audio-note-end'));
+  }
+
+  // ---------- wiring ----------
+  $('btn-talk').addEventListener('click', function () { startTopic(randomTopic(), false); });
+  $('btn-hello').addEventListener('click', function () { Player.sequence(['ui_hello'], $('audio-note-home')); });
+  $('btn-hear').addEventListener('click', function () { Player.sequence(S.hear.filter(Boolean), $('audio-note')); });
+  $('btn-mic').addEventListener('click', function () {
+    micInto(S.lang, $('btn-mic'), $('mic-label'), 'Tap to speak · बोलने के लिए दबाइए', $('mic-status'), $('answer-text'),
+      function () { stage('confirm'); window.scrollTo(0, 0); });
+  });
+  $('btn-type').addEventListener('click', function () { $('type-box').hidden = false; $('btn-type').hidden = true; $('typed').focus(); });
+  $('btn-typed-go').addEventListener('click', function () { checkAnswer($('typed').value); });
+  $('btn-rule').addEventListener('click', showRule);
+  $('btn-hear-rule').addEventListener('click', function () { Player.sequence([S.ruleClip], $('audio-note')); });
+  $('btn-check').addEventListener('click', function () { checkAnswer($('answer-text').value); });
+  $('btn-redo').addEventListener('click', function () { Player.stop(); stage('ask'); $('answer-text').value = ''; plain($('mic-status'), ''); });
+  $('btn-hear-target').addEventListener('click', function () { Player.sequence([S.result.target.clip], $('audio-note')); });
+  $('btn-say').addEventListener('click', function () {
+    micInto('en-IN', $('btn-say'), $('say-label'), 'Now you say it · अब आप बोलिए', $('say-status'), $('repeat-text'), checkRepeat);
+  });
+  $('btn-say-type').addEventListener('click', function () { $('say-type-box').hidden = false; $('btn-say-type').hidden = true; $('repeat-text').focus(); });
+  $('btn-repeat-check').addEventListener('click', function () { checkRepeat($('repeat-text').value); });
+  $('btn-retry').addEventListener('click', function () { Player.stop(); ask(S.node, []); });
+  $('btn-next').addEventListener('click', next);
+  $('btn-skip').addEventListener('click', next);
+  $('btn-end').addEventListener('click', function () {
+    Player.stop(); Speech.stop();
+    if (S.firstFix || S.lastTarget) endTopic(); else show('home');
+  });
+  $('btn-replay').addEventListener('click', function () { Player.sequence([S.takeaway.clip], $('audio-note-end')); });
+  $('btn-more').addEventListener('click', function () { startTopic(randomTopic(), true); });
+  $('btn-done').addEventListener('click', function () { show('home'); Player.sequence(['ui_bye'], $('audio-note-home')); });
+  each(document.querySelectorAll('button.seg'), function (b) {
+    b.addEventListener('click', function () {
+      S.lang = b.getAttribute('data-lang');
+      each(document.querySelectorAll('button.seg'), function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+    });
+  });
+
+  // ---------- offline copy on the phone ----------
+  if ('serviceWorker' in navigator) {
+    var sw = navigator.serviceWorker;
+    sw.addEventListener('message', function (e) {
+      var d = e.data || {}, note = $('offline-note');
+      if (d.type !== 'progress') return;
+      if (d.done >= d.total) note.textContent = '✓ Ready, even without internet · बिना इंटरनेट के भी तैयार';
+      else if (d.failed) note.textContent = 'Some sounds are not saved yet. Open again with internet. · कुछ आवाज़ें अभी सेव नहीं हुईं।';
+      else note.textContent = 'Saving Asha’s voice on this phone… ' + Math.floor(d.done * 100 / d.total) + '% · आवाज़ सेव हो रही है';
+    });
+    sw.register('sw.js').then(function () { return sw.ready; }).then(function (reg) { reg.active.postMessage('warm'); }).catch(function () { /* app still works online */ });
+  }
+
+  buildTopics();
+  window.__ee = { state: S };                       // read-only peek for tests
+})();
