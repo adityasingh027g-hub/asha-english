@@ -163,7 +163,7 @@
   function plain(el, text) { el.textContent = text; el.className = 'status'; }
 
   // ---------- state ----------
-  var S = { topic: null, node: null, carry: null, lang: 'en-IN', result: null, listening: false, firstFix: null, lastTarget: null, done: [], hear: [] };
+  var S = { topic: null, node: null, carry: null, lang: 'en-IN', result: null, listening: false, firstFix: null, lastTarget: null, done: [], ever: [], hear: [] };
   var screens = ['home', 'talk', 'end'];
   function show(name) {
     screens.forEach(function (n) { $('screen-' + n).hidden = n !== name; });
@@ -178,8 +178,57 @@
     $('btn-hear').hidden = !S.hear.length;
   }
 
+  // ---------- medals ----------
+  // Won by finishing lessons, never by getting everything right, and never taken away.
+  var MEDALS = [
+    { need: 1,               clip: 'ui_medal1', ico: '🥉', en: 'Bronze medal', hi: 'कांस्य पदक' },
+    { need: 5,               clip: 'ui_medal2', ico: '🥈', en: 'Silver medal', hi: 'रजत पदक' },
+    { need: 10,              clip: 'ui_medal3', ico: '🥇', en: 'Gold medal',   hi: 'स्वर्ण पदक' },
+    { need: C.TOPICS.length, clip: 'ui_medal4', ico: '🏆', en: 'Trophy',       hi: 'ट्रॉफ़ी' }
+  ];
+  var EVER_KEY = 'ee_ever';   // every lesson she has ever finished; unlike ee_done it is never cleared
+  function everList() {
+    var ever;
+    try { ever = JSON.parse(localStorage.getItem(EVER_KEY) || '[]'); } catch (e) { ever = S.ever.slice(); }
+    doneList().forEach(function (id) { if (ever.indexOf(id) < 0) ever.push(id); });   // lessons finished before medals existed
+    return ever;
+  }
+  // Records a finished lesson and returns the medal it has just won, if any.
+  function winMedal(id) {
+    var ever = everList(), before = ever.length;
+    if (ever.indexOf(id) < 0) ever.push(id);
+    S.ever = ever;
+    try { localStorage.setItem(EVER_KEY, JSON.stringify(ever)); } catch (e) { /* private mode */ }
+    return MEDALS.filter(function (m) { return m.need > before && m.need <= ever.length; })[0] || null;
+  }
+  function buildMedals() {
+    var n = everList().length, box = $('medals');
+    box.textContent = '';
+    MEDALS.forEach(function (m) {
+      var li = document.createElement('li'), won = n >= m.need;
+      li.className = won ? 'medal won' : 'medal';
+      li.setAttribute('aria-label', m.en + (won ? ', won' : ', not won yet'));
+      var ico = document.createElement('span'); ico.className = 'medal-ico'; ico.setAttribute('aria-hidden', 'true'); ico.textContent = m.ico;
+      var lab = document.createElement('span'); lab.className = 'medal-need'; lab.setAttribute('aria-hidden', 'true'); lab.textContent = won ? '✓' : m.need;
+      li.appendChild(ico); li.appendChild(lab); box.appendChild(li);
+    });
+    var next = MEDALS.filter(function (m) { return n < m.need; })[0];
+    var left = next ? next.need - n : 0;
+    $('medal-next').textContent = next
+      ? 'Finish ' + left + ' more ' + (left === 1 ? 'lesson' : 'lessons') + ' to win the ' + next.en + '. · ' + next.hi + ' के लिए ' + left + ' पाठ और।'
+      : 'You have won every medal! · आपने सारे मेडल जीत लिए!';
+  }
+  function showAward(m) {
+    $('award').hidden = !m;
+    if (!m) return;
+    $('award-ico').textContent = m.ico;
+    $('award-en').textContent = 'Congratulations! You won the ' + m.en + '!';
+    $('award-hi').textContent = 'बधाई हो! आपने ' + m.hi + ' जीता!';
+  }
+
   // ---------- home ----------
   function buildTopics() {
+    buildMedals();
     var box = $('topics'), done = doneList();
     box.textContent = '';
     $('lesson-count').textContent = done.length + ' of ' + C.TOPICS.length + ' lessons done · ' + done.length + '/' + C.TOPICS.length + ' पाठ पूरे';
@@ -319,9 +368,9 @@
     var tgt = S.result.target;
     var out = tgt.clip ? E.checkRepeat(S.node, text) : (E.normEn(text) === E.normEn(tgt.text) ? { ok: true } : E.checkRepeat(S.node, text));
     S.attempted = true;
-    if (out.ok) { plain($('say-status'), 'Very good! · बहुत अच्छा!'); Player.sequence(['ui_great'], $('audio-note')); }
+    if (out.ok) { plain($('say-status'), 'Arre wah! I’m so proud of you! · शाबाश! बहुत बढ़िया!'); Player.sequence(['ui_great'], $('audio-note')); }
     else if (out.reason === 'hindi') { plain($('say-status'), 'Please try it in English, as you heard. · अंग्रेज़ी में बोलने की कोशिश कीजिए।'); Player.sequence(tgt.clip ? ['ui_once_more', tgt.clip] : ['ui_once_more'], $('audio-note')); }
-    else { plain($('say-status'), 'Almost! Listen once more, then try again — or continue. · लगभग! एक बार और सुनिए।'); Player.sequence(tgt.clip ? ['ui_once_more', tgt.clip] : ['ui_once_more'], $('audio-note')); }
+    else { plain($('say-status'), 'So close, my dear! Lovely try. Listen once more, or continue. · बहुत अच्छी कोशिश! एक बार और सुनिए।'); Player.sequence(tgt.clip ? ['ui_once_more', tgt.clip] : ['ui_once_more'], $('audio-note')); }
     $('btn-next').hidden = false; $('btn-skip').hidden = true;   // never block her: she can go on after one try
   }
 
@@ -330,21 +379,22 @@
     Player.stop();
     var id = E.nextNodeId(S.node, S.result);
     if (S.result.slot) S.carry = S.result.slot;
-    if (id === 'END') { markDone(S.topic.id); endTopic(); return; }
+    if (id === 'END') { var medal = winMedal(S.topic.id); markDone(S.topic.id); endTopic(medal); return; }
     // Asha answers the exact word she heard ("Oh, apples! Nice."); otherwise a general friendly reply.
     var rx = S.result.slot && !S.node.noRx ? C.reactionFor(S.result.slot) : null;
     var lead = rx ? rx.clip : C.REACTIONS[Math.floor(Math.random() * C.REACTIONS.length)];
     ask(C.NODES[id], [lead], rx);
   }
 
-  function endTopic() {
+  function endTopic(medal) {
+    showAward(medal);
     var t = S.firstFix || S.lastTarget;
     S.takeaway = t;
     $('btn-replay').hidden = !t.clip;
     $('take-en').textContent = t.text; $('take-hi').textContent = t.hi;
     show('end');
     $('audio-note-end').textContent = '';
-    Player.sequence(t.clip ? ['ui_takeaway', t.clip] : ['ui_takeaway'], $('audio-note-end'));
+    Player.sequence([medal && medal.clip, 'ui_takeaway', t.clip].filter(Boolean), $('audio-note-end'));
   }
 
   // ---------- wiring ----------

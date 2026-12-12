@@ -28,6 +28,11 @@
   </div>
 
   <h2 class="section-title">Or choose a topic <span class="hi">या विषय चुनिए</span></h2>
+  <div class="shelf">
+    <p class="shelf-title">Your medals · आपके मेडल</p>
+    <ul id="medals" class="medals"></ul>
+    <p id="medal-next" class="medal-next"></p>
+  </div>
   <p id="lesson-count" class="lesson-count"></p>
   <div id="topics" class="topics"></div>
 
@@ -41,7 +46,7 @@
   <p id="offline-note" class="offline-note" role="status" aria-live="polite"></p>
 
   <div class="privacy">
-    <p><b>Your answers are not saved.</b> Only which lessons you finished is kept on this phone. Your browser may send your voice online to turn it into text. You can always type instead.</p>
+    <p><b>Your answers are not saved.</b> Only which lessons you finished (and so your medals) is kept on this phone. Your browser may send your voice online to turn it into text. You can always type instead.</p>
     <p class="hi">आपके जवाब सेव नहीं होते। सिर्फ़ पूरे किए पाठ इस फ़ोन पर याद रखे जाते हैं। आपका ब्राउज़र आवाज़ को टेक्स्ट में बदलने के लिए इंटरनेट पर भेज सकता है। आप लिख भी सकती हैं।</p>
   </div>
   <details class="about">
@@ -144,6 +149,11 @@
 
 <!-- END OF TOPIC -->
 <section id="screen-end" class="screen" hidden>
+  <div id="award" class="award" role="status" hidden>
+    <span id="award-ico" class="award-ico" aria-hidden="true"></span>
+    <p id="award-en" class="award-en"></p>
+    <p id="award-hi" class="award-hi"></p>
+  </div>
   <div class="end-hero">
     <span class="avatar xl" data-avatar></span>
     <h2>Well done! <span class="hi">बहुत अच्छा!</span></h2>

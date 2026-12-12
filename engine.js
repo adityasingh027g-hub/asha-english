@@ -157,9 +157,9 @@
     if (node.aux === 'did' && Fs.some(function (F) { return (tk.indexOf(F.base) >= 0 || tk.indexOf(F.s) >= 0) && tk.indexOf(F.past) < 0 && !/\bdid\b/.test(ctx.en); })) bad = true;
     if (node.aux === 'do' && Fs.some(function (F) { return tk.indexOf(F.past) >= 0 && tk.indexOf(F.base) < 0; })) bad = true;
     if (bad) {
-      return base('fix', ctx, { pol: pol, target: tgt, tutorEn: 'Nice try! One small change: answer with “' + node.aux + '”.', tutorHi: YN_FIX_HI[node.aux] });
+      return base('fix', ctx, { pol: pol, target: tgt, tutorEn: 'Not quite, my dear, but you tried so nicely! One small change: answer with “' + node.aux + '”.', tutorHi: YN_FIX_HI[node.aux] });
     }
-    return base('correct', ctx, { pol: pol, target: tgt, tutorEn: 'That’s right — nothing to fix. Well done!', tutorHi: PRAISE_HI.yesno });
+    return base('correct', ctx, { pol: pol, target: tgt, tutorEn: 'Arre wah! That’s right. I’m so proud of you!', tutorHi: PRAISE_HI.yesno });
   }
 
   // Her own sentence with just the verb put right. null when a safe one-word change is not possible.
@@ -197,14 +197,14 @@
 
     var g = grammar(node, ctx);
     if (g.res === 'correct') {
-      return base('correct', ctx, { slot: slot, target: tgt, tutorEn: 'That’s right — nothing to fix. Well done!', tutorHi: PRAISE_HI[t] });
+      return base('correct', ctx, { slot: slot, target: tgt, tutorEn: 'Arre wah! That’s right. I’m so proud of you!', tutorHi: PRAISE_HI[t] });
     }
     if (g.res === 'wrong') {
       var F = g.verb;
       var lead = t === 'past' ? 'say ‘' + F.past + '’' : t === 'future' ? 'say ‘will ' + F.base + '’' : 'say ‘' + (node.third ? F.s : F.base) + '’';
       var own = slot ? null : ownFix(node, ctx, F);
       if (own) { tgt = own; note = ''; }
-      return base('fix', ctx, { slot: slot, target: tgt, noteEn: note, tutorEn: 'Nice try! One small change: ' + lead + '.', tutorHi: tenseLine(node, F) });
+      return base('fix', ctx, { slot: slot, target: tgt, noteEn: note, tutorEn: 'Not quite, my dear, but you tried so nicely! One small change: ' + lead + '.', tutorHi: tenseLine(node, F) });
     }
     if (slot) {
       return base('fragment', ctx, { slot: slot, target: tgt, noteEn: note, tutorEn: 'Good! Let’s say the full sentence:',
