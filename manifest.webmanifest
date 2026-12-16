@@ -3,12 +3,32 @@
   "short_name": "Asha English",
   "start_url": "index.html",
   "scope": "./",
-  "display": "minimal-ui",
+  "display": "standalone",
   "background_color": "#FBFCFA",
   "theme_color": "#2D6A4F",
   "lang": "en-IN",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
-  ]
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "index.html",
+  "orientation": "portrait",
+  "categories": [
+    "education"
+  ],
+  "description": "Guided spoken English practice with Asha, with help in Hindi."
 }

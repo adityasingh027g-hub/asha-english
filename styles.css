@@ -156,4 +156,6 @@ mark { background: #F6D88A; color: var(--ink); border-radius: 8px; padding: 0 6p
 .award-hi { font-size: 19px; margin: 0; }
 
 .talkbar { flex-wrap: wrap; }
+.talkbar .topic-name { order: 3; flex-basis: 100%; text-align: center; }
+.talkbar .back { padding: 8px 12px; }
 #btn-hands { margin-left: auto; }
