@@ -422,10 +422,10 @@
   function showFeedback(res) {
     S.result = res; S.attempted = false;
     var t = res.target; S.lastTarget = t;
-    var lead = t.clip ? LEAD[res.status] : 'ui_read';
-    bubble(res.tutorEn, res.tutorHi, res.noteEn, [lead, t.clip]);
+    var lead = t.clip || res.status === 'correct' ? LEAD[res.status] : 'ui_read';
+    bubble(res.tutorEn, res.tutorHi, res.noteEn, [lead, t.clip].filter(Boolean));
     $('heard').textContent = 'You said · आपने कहा: “' + res.heard + '”';
-    $('target-label').textContent = LABEL[res.status]; $('target-label').classList.toggle('example', res.status === 'unsure');
+    $('target-label').textContent = res.status === 'correct' && !t.clip ? 'You said it right' : LABEL[res.status]; $('target-label').classList.toggle('example', res.status === 'unsure');
     $('target-en').textContent = t.text; $('target-hi').textContent = t.hi;
     $('repeat-text').value = ''; plain($('say-status'), ''); $('say-type-box').hidden = true; $('btn-say-type').hidden = false;
     $('audio-note').textContent = '';
@@ -444,7 +444,7 @@
     var turn = ++S.turn, node = S.node;
     sayThen(seq, $('audio-note'), turn, function () {
       if (needsRepeat) { autoListen('repeat', turn); return; }
-      if (res.status === 'unsure' && S.retried !== node) { S.retried = node; later(2000, turn, function () { ask(node, []); }); return; }
+      if (res.status === 'unsure' && res.heard.split(/\s+/).length < 3 && S.retried !== node) { S.retried = node; later(2000, turn, function () { ask(node, []); }); return; }
       later(2500, turn, next);
     });
   }

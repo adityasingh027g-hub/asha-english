@@ -72,9 +72,13 @@
       paratha: 'paratha|parathas|a paratha', poha: 'poha', kheer: 'kheer', pulao: 'pulao', idli: 'idli|idlis', dosa: 'dosa|dosas|a dosa', pakora: 'pakoras|pakora' },
     bfast: { poha: 'poha', paratha: 'paratha|parathas|a paratha', idli: 'idli|idlis', upma: 'upma', dosa: 'dosa|dosas|a dosa',
       bread: 'bread|toast|bread and butter', eggs: 'eggs|an egg', fruit: 'fruit|fruits' },
-    drink: { lemonwater: 'lemon water', tea: 'tea|a cup of tea', coffee: 'coffee|a cup of coffee', milk: 'milk|a glass of milk', water: 'water|a glass of water' },
-    time: { five: "(?:five|5)(?: o'clock| am| pm)?", six: "(?:six|6)(?: o'clock| am| pm)?", seven: "(?:seven|7)(?: o'clock| am| pm)?",
-      eight: "(?:eight|8)(?: o'clock| am| pm)?", nine: "(?:nine|9)(?: o'clock| am| pm)?", ten: "(?:ten|10)(?: o'clock| am| pm)?" },
+    drink: { lemonwater: 'lemon water', tea: 'tea|a cup of tea|green tea|a cup of green tea', coffee: 'coffee|a cup of coffee', milk: 'milk|a glass of milk', water: 'water|a glass of water|hot water|warm water|a glass of (?:hot|warm) water' },
+    time: { five: "(?:half past (?:five|5)|(?:five|5)(?: (?:thirty|30|fifteen|15|forty five|45))?)(?: o'clock| am| pm)?",
+      six: "(?:half past (?:six|6)|(?:six|6)(?: (?:thirty|30|fifteen|15|forty five|45))?)(?: o'clock| am| pm)?",
+      seven: "(?:half past (?:seven|7)|(?:seven|7)(?: (?:thirty|30|fifteen|15|forty five|45))?)(?: o'clock| am| pm)?",
+      eight: "(?:half past (?:eight|8)|(?:eight|8)(?: (?:thirty|30|fifteen|15|forty five|45))?)(?: o'clock| am| pm)?",
+      nine: "(?:half past (?:nine|9)|(?:nine|9)(?: (?:thirty|30|fifteen|15|forty five|45))?)(?: o'clock| am| pm)?",
+      ten: "(?:half past (?:ten|10)|(?:ten|10)(?: (?:thirty|30|fifteen|15|forty five|45))?)(?: o'clock| am| pm)?" },
     feeling: { fine: 'fine|good|well|okay|ok', tired: 'tired', weak: 'weak', happy: 'happy' },
     festival: { diwali: 'diwali|deepavali', holi: 'holi', eid: 'eid', christmas: 'christmas', rakhi: 'raksha bandhan|rakhi', navratri: 'navratri',
       dussehra: 'dussehra', ganesh: 'ganesh chaturthi' },
@@ -85,6 +89,7 @@
     plant: { tulsi: 'tulsi|a tulsi plant', roses: 'roses|rose plants', marigold: 'marigolds|marigold plants', mint: 'mint', aloevera: 'aloe vera|an aloe vera plant', moneyplant: 'a money plant' },
     weather: { hot: 'hot|warm', cold: 'cold|cool', rainy: 'rainy|raining', sunny: 'sunny', cloudy: 'cloudy' }
   };
+  function fill(p) { return p.replace(/\{[a-zA-Z]+\}/g, function (k) { return P[k] !== undefined ? P[k] : k; }); }
   var CHORE_PAST = 'cleaned (?:the|my) house|washed (?:the |my )?clothes|cooked(?: (?:the )?food| lunch| dinner| breakfast)?|watched (?:tv|television)|went for a walk|prayed';
   var CHORE_BASE = 'clean (?:the|my) house|wash (?:the |my )?clothes|cook(?: (?:the )?food| lunch| dinner| breakfast)?|watch (?:tv|television)|go for a walk|pray';
 
@@ -168,6 +173,19 @@
     en2: ['i want to (?:speak|talk)(?: english| in english)? (?:with|to) {people}(?: in english)?'],
     en4: ['{F} (?:practise|practice|study|speak)(?: english)? at {time}']
   };
+  // More everyday answers that are correct English (checked whole sentences).
+  var ACT = '(?:{cpast}|watched a (?:movie|film)|went shopping|stayed (?:at )?home|was at home|went to (?:my|a) friend\'s house|went to (?:the mall|the office|work|school)|visited {people}|studied|played(?: (?:cricket|football|games))?|read (?:a book|the newspaper)|did my homework|worked|rested)';
+  P['{act}'] = fill(ACT);
+  var MORE = {
+    mk1: ['i {act}(?: and {act})?'], wk1: ['i {act}(?: and {act})?'], hm1: ['i {act}(?: and {act})?'],
+    mk2: ['i did not buy anything', 'i bought (?:a |a new )(?:shirt|phone|book|pen|bag|toy|saree|dress)', 'i bought (?:new )?(?:shoes|clothes)'],
+    fa1: ['i (?:live|stay|am living|am staying) with my (?:parents|family|children|wife|wife and children|husband and children|mother and father)', 'i (?:live|stay) alone'],
+    he1: ['i (?:am|feel|am feeling) (?:very |quite )?(?:fine|good|well|great|okay)(?: thank you| thanks)?', 'i am not (?:feeling )?well', 'i have (?:a headache|a cold|a fever|a cough|fever)'],
+    fe1: ['my favou?rite festival is {festival}'],
+    we1: ["(?:it is|it's|the weather is) (?:very |so )?(?:nice|good|pleasant|lovely)", "(?:it is|it's) a (?:nice|lovely|pleasant|hot|cold|rainy|sunny|cloudy) day"]
+  };
+  Object.keys(MORE).forEach(function (id) { OK[id] = OK[id].concat(MORE[id]); });
+
   // yes/no questions: [verb phrase after "I", past phrase]
   var YN = {
     mk1t: ['pray(?: there)?', 'prayed(?: there)?'], mk4: ['like (?:going to the market|it)'], mo2c: ['drink (?:it|tea|coffee)(?: with sugar)?'],
@@ -189,7 +207,6 @@
     future: 'tomorrow morning|tomorrow evening|tomorrow|today|tonight|this evening|this week|next week|next sunday|next time|on sunday|in the morning',
     present: 'today|every day|daily|in the morning|every morning|at night'
   };
-  function fill(p) { return p.replace(/\{[a-zA-Z]+\}/g, function (k) { return P[k] !== undefined ? P[k] : k; }); }
   function core(en, tense) {
     var t = '(?:' + (TIMES[tense] || TIMES.past) + ')', out = en.replace(/^(?:(?:um|uh|hmm|so|well) )+/, ''), prev;
     if (tense === 'present') out = out.replace(/\b(?:usually|always) /g, '');
@@ -241,7 +258,7 @@
   }
 
   // ---- messages ----
-  var UNSURE_HI = 'मैं ठीक से समझ नहीं पाई। यह सिर्फ़ एक उदाहरण है, आपका जवाब नहीं।';
+  var UNSURE_HI = 'धन्यवाद! यह जवाब मैंने अभी नहीं सीखा। यह सिर्फ़ एक उदाहरण है, आपका जवाब नहीं।';
   function tenseLine(node, F) {
     var b = F ? F.base : (node.verbs[0] || 'be'), f = F || C.forms(b);
     if (node.tense === 'past') return '‘' + f.base + '’ (' + f.hi + ') का बीता हुआ रूप ‘' + f.past + '’ है। काम हो चुका है, इसलिए ‘' + f.past + '’ बोलते हैं।';
@@ -267,8 +284,8 @@
   }
   var RIGHT = 'Arre wah! That’s right. I am so proud of you!';
   var WRONG = 'Not quite, my dear, but you tried so nicely! ';
-  var MODEL_EN = 'Nice try, my dear! Here is a good way to say it:';
-  var MODEL_HI = 'अच्छी कोशिश! इसे ऐसे बोल सकती हैं।';
+  var MODEL_EN = 'Thank you for telling me! Here is one way to say it:';
+  var MODEL_HI = 'बताने के लिए धन्यवाद! इसे ऐसे भी बोल सकती हैं।';
   // the Hindi grammar tip is shown only if its verb really is in the sentence on screen
   function tipFor(node, F, text) {
     var want = node.tense === 'past' ? F.past : node.tense === 'future' ? 'will ' + F.base : node.third ? F.s : F.base;
@@ -279,7 +296,7 @@
   function unsure(node, ctx, why, pol) {
     return base('unsure', ctx, {
       target: node.tense === 'yesno' ? C.modelOf(node, pol || 'yes') : C.modelOf(node, C.defaultSlot(node)),
-      tutorEn: 'I’m not sure I understood that. Here is an example — it is not your answer.',
+      tutorEn: 'Thank you! I have not learned that answer yet. Here is an example — it is not your answer.',
       tutorHi: UNSURE_HI, noteEn: why || ''
     });
   }
@@ -292,7 +309,7 @@
       if (tk.indexOf('हां') >= 0 || tk.indexOf('जी') >= 0 || /\b(haan|han|ji)\b/.test(ctx.en)) return 'yes';
     }
     if (NO_EN.test(ctx.en)) return 'no';
-    if (YES_EN.test(ctx.en)) return 'yes';
+    if (YES_EN.test(ctx.en) || /^sometimes$/.test(ctx.en)) return 'yes';
     // implicit "yes": she used the verb ("I like cooking", "I took my medicine")
     var ph = YN[node.id] || ['(?!)', '(?!)'], did = node.aux === 'did';
     return matches(['(?:i|they) ' + (did ? ph[1] : ph[0]), '(?:i|they) ' + node.aux], core(ctx.en, did ? 'past' : 'present')) ? 'yes' : null;
@@ -307,6 +324,9 @@
     var full = pol === 'no' ? subj + ' ' + aux + ' not ' + ph[0] : subj + ' ' + (aux === 'did' ? ph[1] : '(?:' + aux + ' )?' + ph[0]);
     var said = new RegExp('^' + lead).test(c);
     if (said && rest === short_) return 'right';
+    var plain = c.replace(/ very much$/, '');
+    if (plain !== c && said && matches([short_, full], plain.replace(new RegExp('^' + lead), ''))) return 'right';
+    if (/^(?:yes )?of course$|^(?:no )?not really$/.test(c) || (aux === 'do' && /^(?:yes )?sometimes$/.test(c))) return 'right';
     if (matches([full, short_ + ' ' + ph[0]], rest)) return 'right';
     if (/^(?:yes|yeah|yep|sure|no|nope|of course)$/.test(c)) return 'short';
     var badAux = aux === 'do' ? '(?:does|am|is|are|did|was|will)' : '(?:do|does|am|is|are|was|will)';
@@ -353,7 +373,11 @@
         tutorHi: '‘' + tgt.hi.replace('।', '') + '’ को अंग्रेज़ी में ‘' + tgt.text.replace('.', '') + '’ कहते हैं। ' + tipFor(node, F0, tgt.text) });
     }
     var c = core(ctx.en, t);
-    if (sentenceOk(node, c, ctx.en)) return base('correct', ctx, { slot: slot, target: tgt, tutorEn: RIGHT, tutorHi: PRAISE_HI[t] });
+    if (sentenceOk(node, c, ctx.en)) {
+      var said = ctx.text.replace(/[.!?]+$/, '');
+      if (!slot) tgt = { text: said.charAt(0).toUpperCase() + said.slice(1) + '.', hi: '', clip: null };
+      return base('correct', ctx, { slot: slot, target: tgt, tutorEn: RIGHT, tutorHi: PRAISE_HI[t] });
+    }
     if (t === 'past' && /\b(tomorrow|will|next)\b/.test(ctx.en)) return unsure(node, ctx, MISMATCH.past);
     if (t === 'future' && /\b(yesterday|ago)\b|\blast (?:night|week|month|year|sunday)\b/.test(ctx.en)) return unsure(node, ctx, MISMATCH.future);
 
@@ -385,6 +409,7 @@
   // Her next question depends on what she said.
   function nextNodeId(node, result) {
     var key = node.tense === 'yesno' ? result.pol : (result.slot && result.slot.id);
+    if (!key && node.open) return node.open;          // e.g. "I watched TV": do not ask who she went with
     return (key && node.next[key]) || node.next._;
   }
 

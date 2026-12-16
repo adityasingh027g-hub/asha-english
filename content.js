@@ -269,7 +269,7 @@
   var NODES = {
     // ===== At the market =====
     mk1: { topic: 'market', ask: { en: 'What did you do yesterday?', hi: 'कल आपने क्या किया?' }, tense: 'past', verbs: ['go'],
-      slot: 'place', slotIds: ['market', 'temple', 'park', 'garden', 'shop', 'school', 'hospital', 'bank', 'station', 'postoffice', 'relative'], def: 'market',
+      open: 'mk2', slot: 'place', slotIds: ['market', 'temple', 'park', 'garden', 'shop', 'school', 'hospital', 'bank', 'station', 'postoffice', 'relative'], def: 'market',
       model: { en: 'I went to {s} yesterday.', hi: function (s) { return 'मैं कल ' + s.hid + ' गई।'; } },
       next: { market: 'mk2', shop: 'mk2', temple: 'mk1t', park: 'mk1p', garden: 'mk1p', school: 'mk1p', hospital: 'mk1p', bank: 'mk1p', station: 'mk1p', postoffice: 'mk1p', _: 'mk1b' } },
     mk1t: { topic: 'market', ask: { en: 'Did you pray there?', hi: 'क्या आपने वहाँ पूजा की?' }, tense: 'yesno', aux: 'did', verbs: ['pray'],
@@ -579,8 +579,8 @@
     ui_great:    'Arre wah! That’s right. I am so proud of you!',
     ui_listen:   'Not quite, my dear, but you tried so nicely. Listen to how we say it.',
     ui_english:  'In English, we say it like this.',
-    ui_model:    'Nice try, my dear! Here is a good way to say it.',
-    ui_unsure:   'I am not sure I understood. Here is an example. It is not your answer.',
+    ui_model:    'Thank you for telling me! Here is one way to say it.',
+    ui_unsure:   'Thank you! I have not learned that answer yet. Here is an example.',
     ui_now_you:  'Now you say it.',
     ui_once_more:'So close, my dear! Lovely try. Listen once more.',
     ui_rule:     'Here is the rule. Listen to the example.',

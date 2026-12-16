@@ -1,7 +1,7 @@
 /* Offline support: keeps the app and Asha's recorded clips on the phone. Stores only the app's own files, never her answers. */
 self.window = self;
 importScripts('audio/manifest.js');
-var VERSION = '5e77344184';
+var VERSION = 'e423d86b74';
 var CACHE = 'everyday-english-' + VERSION;
 var SHELL = ['./', 'index.html', 'styles.css', 'content.js', 'engine.js', 'app.js', 'audio/manifest.js', 'manifest.webmanifest', 'reminder.ics', 'icons/icon-192.png', 'icons/icon-512.png'];
 var AUDIO = Object.keys(self.EE_AUDIO).map(function (k) { return self.EE_AUDIO[k].file; });

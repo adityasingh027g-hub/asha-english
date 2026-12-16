@@ -152,15 +152,15 @@ window.EE_AUDIO = {
   },
   "ui_model": {
     "file": "audio/ui_model.mp3",
-    "text": "Nice try, my dear! Here is a good way to say it.",
+    "text": "Thank you for telling me! Here is one way to say it.",
     "voice": "Anush (Higgsfield, ElevenLabs v4)",
-    "seconds": 3.97
+    "seconds": 3.68
   },
   "ui_unsure": {
     "file": "audio/ui_unsure.mp3",
-    "text": "I am not sure I understood. Here is an example. It is not your answer.",
+    "text": "Thank you! I have not learned that answer yet. Here is an example.",
     "voice": "Anush (Higgsfield, ElevenLabs v4)",
-    "seconds": 5.33
+    "seconds": 4.88
   },
   "ui_now_you": {
     "file": "audio/ui_now_you.mp3",
