@@ -76,6 +76,12 @@
     return { sequence: sequence, stop: stop };
   })();
 
+  // iPhone / iPad (an iPad can call itself a Mac). There the microphone is opened only by a tap: opened by the app
+  // itself, it can look as if it is listening while no words ever arrive.
+  var IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  // Tells iOS whether the app is about to record or to play (ignored by other browsers).
+  function audioMode(type) { try { if (navigator.audioSession) navigator.audioSession.type = type; } catch (e) { /* not supported */ } }
+
   // ---------- speech recognition (browser feature; may send audio to the browser maker's servers) ----------
   var Speech = (function () {
     var rec = null, active = null;
@@ -90,6 +96,7 @@
         function finish() {
           if (done) return; done = true; clearTimeout(timer); var r = rec; rec = null; active = null;
           if (r) { try { r.abort(); } catch (e) { /* already closed */ } }
+          audioMode('playback');
           var text = all();
           if (!text) { resolve({ ok: false, error: error || 'no-speech' }); return; }
           // other possible hearings: the same sentence with one part swapped for the recogniser's next guesses
@@ -129,7 +136,7 @@
           try { r.start(); } catch (e) { error = 'error'; finish(); }
         }
         active = function () { stopped = true; try { rec.stop(); } catch (e) { /* closed */ } setTimeout(finish, 1200); };
-        wait(); session();
+        audioMode('play-and-record'); wait(); session();
       });
     }
     function stop() { if (active) active(); }
@@ -280,6 +287,7 @@
     await sleep(450);
     while (S.listening) await sleep(150);             // the previous session is still closing
     if (turn !== S.turn || !hands()) return;
+    if (IOS) { plain($(kind === 'answer' ? 'mic-status' : 'say-status'), 'Tap the microphone, then speak. · माइक दबाइए, फिर बोलिए।'); return; }
     if (kind === 'answer') listenAnswer({ auto: true, tries: tries || 0 });
     else listenRepeat({ auto: true, tries: tries || 0 });
   }
@@ -361,6 +369,13 @@
     Player.sequence(['ui_rule', r.example.clip], $('audio-note'));
   }
 
+  // The app heard nothing on an iPhone: the keyboard's own microphone still works.
+  function keyboardHelp(kind, statusEl) {
+    var box = kind === 'answer' ? 'type-box' : 'say-type-box', link = kind === 'answer' ? 'btn-type' : 'btn-say-type';
+    $(box).hidden = false; $(link).hidden = true;
+    plain(statusEl, 'I could not hear you. Tap the box below, then the 🎤 on your keyboard, and speak. · नीचे के डिब्बे को दबाइए, फिर कीबोर्ड का 🎤 दबाकर बोलिए।');
+  }
+
   async function micInto(lang, btn, labelEl, idleLabel, statusEl, textEl, onText, kind, how) {
     how = how || { auto: false, tries: 0 };
     if (S.listening) { Speech.stop(); return; }
@@ -380,6 +395,10 @@
         text = (r.others || []).filter(function (o) { return E.analyze(S.node, o).status !== 'unsure'; })[0] || text;
       }
       plain(statusEl, ''); textEl.value = text; onText(text);
+    }
+    else if (IOS && (k === 'unclear' || k === 'denied' || k === 'other')) {
+      keyboardHelp(kind, statusEl);
+      if (k === 'denied') plain(statusEl, statusEl.textContent + ' (Settings → General → Keyboard → Enable Dictation)');
     }
     else if (k === 'unclear' && hands()) {           // ask once more, then wait for her to tap
       say(statusEl, k);
